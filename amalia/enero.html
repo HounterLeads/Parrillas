@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amalia · Parrilla Enero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cafe:#3B2A1D; --cafe2:#54402E; --caramelo:#96683C; --miel:#D8B78C; --mantequilla:#EFDCC0;
+  --terracota:#A8603F; --bg:#F8F3EA; --paper:#FFFDF9; --ink:#33261C; --muted:#7A6553; --dim:#A99580; --line:#EADFCE;
+  --p1:#A8603F; --p2:#96683C; --p3:#5A3E2B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,'Segoe UI',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;color:var(--ink)}
+em.f{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--caramelo)}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--caramelo)}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;background:rgba(248,243,234,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:700}
+.brand img{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;object-fit:contain}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:99px}
+.top nav a:hover{background:var(--mantequilla);color:var(--cafe)}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero h1{font-size:clamp(36px,6vw,74px);line-height:1;font-weight:800;margin:14px 0 18px}
+.hero p.lead{font-size:clamp(16px,1.6vw,20px);color:var(--muted);max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-family:'Bricolage Grotesque';font-size:34px;font-weight:800;color:var(--cafe);line-height:1}
+.stat span{font-size:13px;color:var(--muted)}
+
+section{padding:46px 0}
+section > .wrap > h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;margin:8px 0 10px}
+section > .wrap > p.sub{color:var(--muted);max-width:760px;margin-bottom:24px}
+
+/* pilares */
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pilar{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;border-top:5px solid var(--c)}
+.pilar h3{font-size:20px;margin-bottom:6px}
+.pilar p{font-size:14px;color:var(--muted)}
+.pilar .n{font-size:12px;font-weight:700;color:var(--c);margin-top:12px}
+
+/* calendario */
+.cal-block{margin-bottom:22px}
+.cal-block h3{font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);text-align:center;padding:4px 0}
+.day{min-height:78px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:7px;font-size:12px;position:relative}
+.day.empty{background:transparent;border:none}
+.day .d{font-weight:700;color:var(--dim)}
+.day.fest{background:#F3E7D6}
+.day .tag{font-size:10px;color:var(--terracota);font-weight:600}
+.day a.chip{display:block;margin-top:5px;font-size:11px;font-weight:600;color:#fff;background:var(--c);border-radius:8px;padding:4px 6px;text-decoration:none;line-height:1.25}
+.cal-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+.cal-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:middle}
+
+/* filtros */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{font:600 13px 'Inter';border:1px solid var(--line);background:var(--paper);color:var(--muted);padding:8px 14px;border-radius:99px;cursor:pointer}
+.filters button.on{background:var(--cafe);color:#fff;border-color:var(--cafe)}
+
+/* cards */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;margin-bottom:14px;overflow:hidden;border-left:6px solid var(--c)}
+.card summary{list-style:none;cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:92px 1fr auto;gap:16px;align-items:center}
+.card summary::-webkit-details-marker{display:none}
+.date{text-align:center;background:var(--bg);border-radius:14px;padding:8px 4px}
+.date b{display:block;font-family:'Bricolage Grotesque';font-size:28px;font-weight:800;line-height:1;color:var(--cafe)}
+.date span{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.card h3{font-size:19px;line-height:1.25}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.pill{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.pill.p{background:var(--c);color:#fff;border-color:var(--c)}
+.pill.objp{background:var(--mantequilla);color:var(--cafe);border-color:var(--miel)}
+.objs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.obj{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.obj .num{font-family:'Fraunces',serif;font-style:italic;font-size:30px;color:var(--caramelo);line-height:1}
+.obj h3{font-size:17px;margin:6px 0 6px}
+.obj p{font-size:13px;color:var(--muted)}
+.obj .ps{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+.obj .ps.sec{margin-top:12px}
+.obj .med{font-size:12.5px;color:var(--caramelo);font-weight:600;margin-top:6px}
+.ochip{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 11px;margin-top:6px;font-size:14px;font-weight:600;line-height:1.3}
+.ochip small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.ochip:hover{background:var(--mantequilla)}
+@media(max-width:860px){.objs{grid-template-columns:1fr}}
+@media(max-width:520px){.objs{grid-template-columns:1fr}}
+.hl-row{display:flex;gap:18px;overflow-x:auto;padding:18px 18px 12px;background:#fff;border:1px solid var(--line);border-radius:18px;margin-top:10px}
+.hl{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:7px;width:84px}
+.hl-ring{width:78px;height:78px;border-radius:50%;padding:3px;border:1.5px solid var(--line)}
+.hl-c{width:100%;height:100%;border-radius:50%;background:var(--mantequilla);display:flex;align-items:center;justify-content:center}
+.hl span{font-size:12px;color:var(--ink);text-align:center;white-space:nowrap}
+.bench{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bc{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.bc img{width:100%;height:420px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
+.bc-b{padding:16px}
+.bc-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bc-h h3{font-size:18px}
+.bc-n{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.bc p{font-size:13.5px;margin-bottom:8px}
+.bc .take{background:var(--bg);border-radius:10px;padding:9px 11px;border-left:3px solid var(--caramelo)}
+.amalia-hoy{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+.amalia-hoy img{width:100%;border-radius:12px;border:1px solid var(--line)}
+@media(max-width:980px){.bench{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.bench{grid-template-columns:1fr}.amalia-hoy{grid-template-columns:1fr}}
+.refs-wide{padding:0 20px 22px}
+.refs-wide label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,320px));gap:14px}
+.ref{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.ref img,.ref video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.ref span{padding:8px 10px;font-size:12.5px;line-height:1.35}
+.ref b{display:block;font-size:13px;margin-bottom:2px}
+.ref span a{display:block;color:var(--caramelo);font-weight:600;margin-top:4px;text-decoration:none}
+.pill.warn{background:#FBEAD9;color:var(--terracota);border-color:#F0CFB1}
+.pill.oct{background:var(--cafe);color:var(--mantequilla);border-color:var(--cafe)}
+.chev{font-size:20px;color:var(--dim);transition:transform .2s}
+details[open] .chev{transform:rotate(180deg)}
+.body{padding:0 20px 22px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.field p,.field li{font-size:14px}
+.field ul{padding-left:18px}
+.copy{background:var(--bg);border:1px dashed var(--miel);border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:14px;position:relative}
+mark{background:#F6DFC6;color:var(--terracota);border-radius:4px;padding:0 3px}
+.cpbtn{position:absolute;top:8px;right:8px;font:600 11px 'Inter';background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer;color:var(--muted)}
+.portada{background:var(--cafe);color:var(--mantequilla);border-radius:14px;padding:16px;font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;line-height:1.15}
+.portada small{display:block;font-family:'Inter';font-weight:500;font-size:12px;color:var(--miel);margin-top:8px}
+.note{background:#FBEAD9;border-radius:12px;padding:10px 12px;font-size:13px;color:#7a4428;margin-top:8px}
+
+/* tablas */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
+.tbl th{background:var(--cafe);color:var(--mantequilla);text-align:left;font:700 11px 'Inter';letter-spacing:.1em;text-transform:uppercase;padding:12px 14px}
+.tbl td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl-wrap{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.box h3{font-size:18px;margin-bottom:8px}
+.box ul{padding-left:18px;font-size:14px}
+.box li{margin-bottom:6px}
+.callout{background:var(--cafe);color:var(--mantequilla);border-radius:20px;padding:24px 26px}
+.callout h3{color:#fff;font-size:20px;margin-bottom:8px}
+.callout p,.callout li{font-size:14.5px;color:var(--mantequilla)}
+.callout ol{padding-left:20px}
+.callout li{margin-bottom:6px}
+footer{padding:40px 0 60px;color:var(--dim);font-size:13px;text-align:center}
+
+@media(max-width:860px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .pilares,.grid2,.body{grid-template-columns:1fr}
+  .card summary{grid-template-columns:70px 1fr auto;gap:12px}
+  .day{min-height:64px;padding:5px}
+  .day a.chip{font-size:9.5px;padding:3px 4px}
+  .top nav{display:none}
+}
+@media(max-width:520px){
+  .cal{gap:3px}
+  .cal .dow{font-size:9px}
+  .day .tag{display:none}
+}
+.reflink{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--caramelo);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.35}
+.reflink b{display:block;font-size:13.5px}
+.reflink:hover{background:var(--mantequilla)}
+.reflinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pill.sug{background:#EFE6F7;color:#5B3F77;border-color:#D9C8EA}
+.alt{background:var(--paper);border:1px dashed var(--miel);border-radius:18px;padding:18px 20px;margin-top:18px}
+.alt h3{font-size:17px;margin-bottom:6px}
+.alt li{font-size:14px;margin-bottom:6px}
+.alt ul{padding-left:18px}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="brand"><img src="logo-amalia.png" alt="Amalia">Amalia · Parrilla 03</div>
+  <nav>
+    <a href="#pilares">Pilares</a><a href="#ataque">Plan de ataque</a><a href="#objetivos">Objetivos</a><a href="#piezas">Piezas</a><a href="#historias">Historias</a><a href="#produccion">Producción</a><a href="#pendientes">Pendientes</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Parrilla de contenido 03 · Orgánico · Instagram, Facebook y TikTok · Borrador</div>
+  <h1>Año nuevo, <em class="f">propósitos nuevos</em></h1>
+  <p class="lead">Enero es el mes de los propósitos, para las personas y para los negocios. Los negocios arman su carta del año: ahí entra Amalia como proveedor de todo lo que hace, del gelato a la panadería. Las personas empiezan el año con hábitos nuevos: ahí entra el pan de masa madre. Es un mes más directo que los anteriores, con un llamado claro en cada pieza.</p>
+  <div class="stats">
+    <div class="stat"><b>8</b><span>publicaciones en enero</span></div>
+    <div class="stat"><b>8</b><span>piezas definidas</span></div>
+    <div class="stat"><b>5</b><span>pilares</span></div>
+    <div class="stat"><b>1</b><span>historia al día</span></div>
+  </div>
+</div></header>
+
+<section id="pilares"><div class="wrap">
+  <div class="kicker">La línea</div>
+  <h2>Cinco pilares para enero</h2>
+  <p class="sub">Todo el mes habla de propósitos: el del negocio que quiere una mejor carta y el de la persona que quiere comer mejor.</p>
+  <div class="pilares" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+    <div class="pilar" style="--c:var(--p3)"><h3>01 · Amalia para tu negocio</h3><p>Todos los productos de Amalia para cafés, restaurantes, gelaterías y negocios que quieren empezar el año con una carta que se repite: gelato, panadería y más.</p><div class="n">1 pieza</div></div>
+    <div class="pilar" style="--c:var(--p1)"><h3>02 · Nuevos hábitos con masa madre</h3><p>El pan nuevo de Amalia como parte de los propósitos del año.</p><div class="n">1 pieza</div></div>
+    <div class="pilar" style="--c:var(--p2)"><h3>03 · Recetas con masa madre</h3><p>Una receta fácil para guardar y repetir.</p><div class="n">1 pieza</div></div>
+    <div class="pilar" style="--c:#C08552"><h3>04 · Tu lugar de siempre</h3><p>El café, la panadería, el equipo y los momentos que hacen que la gente vuelva a Amalia.</p><div class="n">4 piezas + 1 extra</div></div>
+    <div class="pilar" style="--c:#7A4A2E"><h3>05 · Gelato</h3><p>Los sabores de Amalia que sorprenden.</p><div class="n">1 pieza</div></div>
+  </div>
+</div></section>
+
+<section id="ataque"><div class="wrap">
+  <div class="kicker">Más agresivo</div>
+  <h2>Plan de ataque de enero</h2>
+  <div class="box">
+    <ul>
+      <li><b>Perfil para negocios:</b> bio de proveedor con el WhatsApp, destacada nueva <b>Negocios</b> y la pieza de proveedores fijada todo enero.</li>
+      <li><b>Llamado claro en cada pieza:</b> WhatsApp para negocios; guardar, etiquetar o venir para el público.</li>
+      <li><b>Historias de negocios 3 veces por semana</b>, con sticker al WhatsApp.</li>
+      <li><b>Para proponerle a Liz:</b> <mark>[caja de muestra para los negocios que escriban]</mark> y <mark>[mensaje directo a negocios que ya siguen el perfil]</mark>.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="objetivos"><div class="wrap">
+  <div class="kicker">La parrilla por objetivos</div>
+  <h2>Qué busca cada pieza</h2>
+  <p class="sub">Cada pieza tiene un objetivo principal. Toca una pieza para ver el detalle.</p>
+  <div class="objs" id="objs"></div>
+</div></section>
+
+<section id="piezas"><div class="wrap">
+  <div class="kicker">Pieza por pieza</div>
+  <h2>Las piezas definidas</h2>
+  <p class="sub">Lo que está <mark style="background:#F6DFC6;color:#A8603F;border-radius:4px;padding:0 3px">[entre corchetes]</mark> se confirma con Amalia. Las piezas marcadas <span class="pill sug">Propuesta · sin referencia</span> se ajustan cuando llegue tu referencia. El orden de publicación se define cuando el contenido esté editado.</p>
+  <div class="filters" id="filters"></div>
+  <div id="cards"></div>
+  <div class="alt">
+    <h3>Alternativas, por si alguna pieza no pasa</h3>
+    <ul>
+      <li><b>Miniserie · Día 2 de 5</b> (ref. Bake at Store): la serie es mensual; el Día 2 podría ser el pan de masa madre.</li>
+      <li><b>Negocio aliado</b>: un negocio que ya vende Amalia, con el dueño a cámara.</li>
+      <li><b>Sabor de temporada de enero</b> (ref. Mivassi), si hay sabor nuevo.</li>
+      <li><b>Amalia existe gracias a… equipo del parque</b> (ref. Café del Art).</li>
+      <li><b>Piezas de diciembre que no alcancen a salir</b>, menos lo navideño.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="historias"><div class="wrap">
+  <div class="kicker">Historias</div>
+  <h2>Una historia al día</h2>
+  <p class="sub">Con el estilo que ya quedó aprobado: Fraunces y Work Sans en las fijas, y en video la letra de los reels.</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Historia</th><th>Para qué</th></tr>
+    <tr><td><b>Feliz año</b>: agradecimiento y bienvenida al 2027, con el ritmo de la de velitas</td><td>Cercanía · 1 de enero</td></tr>
+    <tr><td><b>Encuesta "¿Cuál es tu propósito 2027?"</b>: comer mejor · darme más gustos · los dos</td><td>Abre el tema del mes</td></tr>
+    <tr><td><b>Amalia para tu negocio</b>: repost de la pieza de proveedores con sticker al WhatsApp</td><td>Negocios · 3 veces por semana</td></tr>
+    <tr><td><b>Pan de masa madre</b>: las historias aprobadas de diciembre (recién llegado y los sabores)</td><td>Masa madre</td></tr>
+    <tr><td><b>Receta en pasos</b>: la receta del feed partida en 3 historias, con "guárdala"</td><td>Recetas</td></tr>
+    <tr><td><b>Horario de festivos</b>: 1 y 11 de enero, de 10:00 a. m. a 8:00 p. m. <mark>[confirmar si abren el 1 de enero]</mark></td><td>Información</td></tr>
+    <tr><td><b>Regreso a clases</b>: un sánduche de masa madre para la lonchera</td><td>Recetas · última semana</td></tr>
+    <tr><td><b>Rollo de canela</b>: resultado de la votación</td><td>Cierra la votación de noviembre</td></tr>
+  </table></div>
+</div></section>
+
+<section id="produccion"><div class="wrap">
+  <div class="kicker">Producción</div>
+  <h2>Lo que hay que grabar</h2>
+  <p class="sub">Tres salidas: el centro de producción, una mañana de recetas y la visita a un negocio aliado.</p>
+  <div class="grid2">
+    <div class="box"><h3>Jornada 1 · La Asunción · Producción</h3>
+      <ul>
+        <li>Gelato: la máquina trabajando, la vitrina llena y un plano por sabor (01)</li>
+        <li>Panadería en volumen: bandejas saliendo del horno, empaque y pedidos listos para despachar (01)</li>
+        <li>[Otros productos para negocios: tortas, postres, hojaldre…] (01)</li>
+        <li>Masa madre: el pan partido, la corteza y la miga de cada sabor (02)</li>
+        <li>Gelato: un primer plano por sabor (queso con bocadillo, pie de limón, rollo de canela, quipitos…) y alguien probándolo (08)</li>
+      </ul></div>
+    <div class="box"><h3>Jornada 2 · Receta</h3>
+      <ul>
+        <li>Una mesa con luz natural, cámara cenital y manos (03)</li>
+        <li>Ingredientes listos y picados antes de empezar</li>
+        <li>Plano final del plato terminado y un mordisco</li>
+        <li>De paso, las fotos del carrusel: café, desayuno y la mesa (02)</li>
+      </ul></div>
+    <div class="box"><h3>Sede del parque · Café y momentos</h3>
+      <ul>
+        <li>Plano abierto: alguien del equipo entrega solo un café en la barra (04)</li>
+        <li>Un plano cerrado por producto de la vitrina, cada uno con su letrero y precio (04)</li>
+        <li>Grabar con la vitrina recién montada y la luz de la mañana</li>
+        <li>Cada pan de "Cada pan tiene su momento" en la mano o partido, y su momento: el sánduche armado, la taza de migao, el mordisco (06)</li>
+        <li>Fotos para el carrusel "Tu lugar de siempre": dos personas compartiendo en una mesa, el latte art vertiéndose, una tajada de torta o una copa de gelato, un rincón de la sede y la taza final (05)</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section id="pendientes"><div class="wrap">
+  <div class="callout">
+    <h3>Lo que necesitamos para cerrar la parrilla</h3>
+    <ol>
+      <li><b>Productos para negocios:</b> todo lo que Amalia les vende (gelato, panadería y qué más), a qué tipo de negocios, zona y pedido mínimo.</li>
+      <li><b>Canal para negocios:</b> ¿el mismo WhatsApp 302 331 0989 u otro?</li>
+      <li><b>Masa madre:</b> en qué sedes se consigue, precio y presentación. Y qué podemos decir de él: confirmar con Liz lo de la fermentación natural.</li>
+      <li><b>Receta:</b> quién prepara (alguien del equipo o solo manos).</li>
+      <li><b>Las ideas para Liz:</b> caja de muestra para negocios y mensaje directo.</li>
+      <li><b>Café con compañía:</b> qué productos de la vitrina salen y quién atiende en la toma.</li>
+      <li><b>Tu lugar de siempre:</b> fotos de la sede con gente real en las mesas (con permiso).</li>
+      <li><b>Referencia</b> para el carrusel de propósitos.</li>
+      <li><b>Cada pan tiene su momento:</b> opción A (presentación) u opción B (receta), y qué panes entran.</li>
+      <li><b>Año 11:</b> quién sale en las tomas (¿Liz?) y confirmar el año de apertura.</li>
+      <li><b>Cualquier día mejora con un gelato:</b> lista completa de sabores y quién sale a cámara. Y si el rollo de canela se quedó en la carta.</li>
+    </ol>
+  </div>
+</div></section>
+
+<footer>Parrilla 03 · Amalia Panadería y Gelatería · Preparada por Hounter Leads · 2027</footer>
+
+<script>
+const PILAR = {
+  1:{n:"Masa madre", c:"var(--p1)"},
+  2:{n:"Recetas", c:"var(--p2)"},
+  3:{n:"Para tu negocio", c:"var(--p3)"},
+  4:{n:"Tu lugar de siempre", c:"#C08552"},
+  5:{n:"Gelato", c:"#7A4A2E"}
+};
+const OBJ = {
+  1:{n:"Posicionarse como proveedor de todos sus productos"},
+  2:{n:"Que el pan de masa madre sea parte de los hábitos nuevos"},
+  3:{n:"Que la receta se guarde, se comparta y se repita"},
+  4:{n:"Que Amalia sea el lugar de siempre"},
+  5:{n:"Que a Amalia se le reconozca por su gelato"}
+};
+const OBJ_WHY = {
+  1:"En enero los negocios arman su carta del año. Que una gelatería, un café o un restaurante vea todo lo que Amalia hace y le escriba.",
+  2:"Mucha gente empieza el año con hábitos nuevos. El pan de masa madre de Amalia llega justo para eso.",
+  3:"Una receta fácil se guarda y se vuelve a ver, y cada vez que se prepara se necesita el pan de Amalia.",
+  4:"Que la gente sienta a Amalia como parte de sus días: el café, la panadería y los momentos alrededor de la mesa.",
+  5:"Sabores que sorprenden, para que el gelato sea una razón para venir."
+};
+const SEDES = "📍 Parque: Calle 49 #49-31\n📍 La Asunción: Cra. 56 #51-19";
+const WA = "WhatsApp 302 331 0989";
+const PIEZAS = [
+  {id:"E1", obj:1, obj2:null, dnum:"01", pilar:3, formato:"Reel · voz en off", redes:"IG · FB · TikTok",
+   objetivo:"Que un negocio vea todo lo que Amalia produce y la quiera como proveedor para su carta del año.",
+   titulo:"Tu propósito 2027: una carta que tus clientes quieran repetir",
+   concepto:"Una sola pieza de proveedores con todos los productos de Amalia: el gelato, la panadería y [los demás productos]. Pregunta directa al dueño del negocio, el centro de producción trabajando y el llamado a escribir.",
+   guion:"¿Tienes un café, un restaurante o una gelatería?\n\nEste año, ponle a tu carta productos que tus clientes quieran repetir.\n\nEn Amalia somos proveedores en todo Medellín y el Valle de Aburrá.\n\nGelato: más de 50 sabores, hecho con maquinaria profesional e insumos importados, sin conservantes y con ingredientes naturales.\n\nPanadería: [productos de panadería para negocios], hecha cada mañana en nuestro centro de producción.\n\n[Otros productos: tortas, postres, hojaldre…]\n\nPrecios competitivos y domicilio.\n\nEmpieza el año con Amalia en tu negocio. Escríbenos.",
+   copy:"Tu propósito 2027: una carta que tus clientes quieran repetir 🤎\nSomos proveedores en Medellín y el Valle de Aburrá:\n🍨 Gelato: más de 50 sabores, sin conservantes\n🥐 Panadería: [productos]\n[🎂 Otros productos]\nPrecios competitivos y domicilio.\nEscríbenos al "+WA+" y empieza el año con Amalia en tu negocio.",
+   cta:"Escríbenos al WhatsApp",
+   portada:"Amalia\npara tu negocio", portadaNota:"La vitrina de gelato y las bandejas de pan en la misma toma",
+   ref:"Pregunta directa al dueño del negocio. Voz en off sobre la máquina de gelato, la vitrina, el horno y las bandejas, con el nombre de cada línea en pantalla. 25–35 s.",
+   refs:[{img:"refs/DWxLuAGxnNh.jpg",video:"refs/ref-proveedores-kathe.mp4",url:"https://www.instagram.com/reel/DWxLuAGxnNh/",t:"Referencia",d:"Kathe Suárez · pregunta directa al dueño del negocio"}],
+   prod:"Jornada 1: gelato, panadería en volumen y los demás productos para negocios.",
+   pend:"Todos los productos que Amalia vende a negocios, zona y pedido mínimo."},
+  {id:"E2", obj:2, obj2:3, sug:true, dnum:"02", pilar:1, formato:"Carrusel 1:1", redes:"IG · FB",
+   objetivo:"Presentar el pan de masa madre como parte de los hábitos nuevos del año.",
+   titulo:"Mis propósitos para el 2027",
+   concepto:"Una lista de propósitos de hábitos nuevos, con el pan de masa madre en el centro y un cierre con humor paisa. Primera lámina con la lista a mano; las demás con foto real.",
+   glabel:"Láminas",
+   guion:"1 · Mis propósitos para el 2027 ✍️\n\n2 · Desayunar sin afán\n(Mesa de desayuno con café)\n\n3 · Elegir un pan de fermentación natural: masa madre\n(Pan de masa madre partido, con la miga a la vista)\n\n4 · Probar sus cuatro sabores: tradicional, arándanos y nueces, chocolate y cereales y semillas\n(Los cuatro panes juntos)\n\n5 · Cocinar recetas fáciles en casa\n(Manos armando una tostada)\n\n6 · Y darme un gusto de vez en cuando, porque me lo merezco 😌\n(Una copa de gelato)",
+   copy:"Año nuevo, hábitos nuevos 🤎\nEl primero empieza en el desayuno, con nuestro pan de masa madre.\nGuarda la lista y etiqueta a quien te acompaña a cumplirla.\n\n"+SEDES,
+   cta:"Guárdala y etiqueta a quien te acompaña",
+   portada:"Mis propósitos\npara el 2027", portadaNota:"Fondo crema con la lista escrita a mano",
+   ref:"Lista a mano en la primera lámina; foto real con el propósito encima en las demás. Formato 1:1.",
+   prod:"Jornadas 1 y 2: el pan partido, los cuatro sabores, el desayuno y la copa de gelato.",
+   pend:"Tu referencia o el OK."},
+  {id:"E3", obj:3, obj2:2, dnum:"03", pilar:2, formato:"Reel · receta", redes:"IG · FB · TikTok",
+   objetivo:"Una receta fácil que se guarde y se repita, con el pan de masa madre.",
+   titulo:"Receta fácil con masa madre: tostada de aguacate y huevo",
+   concepto:"Receta paso a paso en primeros planos, solo manos, con el pan de Amalia siempre a la vista. Los ingredientes y la preparación van completos en el copy.",
+   guion:"Texto en pantalla:\n\nTu desayuno de enero en 5 minutos.\n\n1 · Tuesta una tajada de pan de masa madre tradicional.\n2 · Aplasta medio aguacate con sal, limón y pimienta.\n3 · Úntalo sobre el pan.\n4 · Pon encima un huevo [pochado / frito].\n5 · Termina con semillas o ají en hojuelas.\n\nEl pan lo consigues en Amalia.",
+   copy:"Tu desayuno de enero en 5 minutos 🥑\nPan de masa madre tradicional, aguacate y huevo.\nGuarda la receta para mañana.\n\n"+SEDES,
+   cta:"Guarda la receta",
+   portada:"Tostada de aguacate\ny huevo", portadaNota:"El plato terminado visto desde arriba",
+   ref:"Como La Miguería: abre con el plato terminado (el huevo partiéndose o las semillas cayendo), luego paso a paso en primeros planos sobre mesa oscura, el pan protagonista y cierre con el corte del tenedor. Los ingredientes van en el copy. 30–40 s.",
+   refs:[{img:"refs/ene/DZdGD6RxK-W.jpg",video:"refs/ene/DZdGD6RxK-W.mp4",url:"https://www.instagram.com/p/DZdGD6RxK-W/",t:"Referencia",d:"La Miguería · tostadas francesas con su pan molde"}],
+   prod:"Jornada 2, receta: mesa oscura, vajilla clara y luz lateral cálida.",
+   pend:null},
+  {id:"E4", obj:4, obj2:null, dnum:"04", pilar:4, formato:"Reel", redes:"IG · FB · TikTok",
+   objetivo:"Que quien viene por un café se lleve también algo de la vitrina.",
+   titulo:"Cuando el cliente solo pide café…",
+   concepto:"Humor de vitrina: alguien del equipo entrega solo un café y los productos de la vitrina \"hablan\" para que los miren. Cada producto con su letrero y su precio.",
+   guion:"Texto en pantalla:\n\n1 · Cuando el cliente solo pide café…\n(Alguien del equipo entrega un café en la barra, sonriendo)\n\n2 · \"¿Y nosotros qué?\"\n(Paneo de la vitrina llena)\n\n3 · \"Mírame a mí\"\n(Primer plano del rollo de canela, con su letrero)\n\n4 · \"Aquí estoy yo\"\n(Primer plano del croissant de chocolate)\n\n5 · \"Yo combino con todo\"\n(Primer plano del pan de masa madre)\n\n6 · \"¡Te estoy viendo!\"\n([Brownie / postre], cerca, con el letrero)",
+   copy:"Aquí todos son bienvenidos, PEROOO… 🤨☕\n¿un café solito, sin su rollo de canela, su croissant o su tajada de masa madre? 🥹\nEtiqueta a quien siempre pide solo el café.\n\n"+SEDES,
+   cta:"Etiqueta a quien siempre pide solo el café",
+   portada:"Cuando el cliente\nsolo pide café…", portadaNota:"La persona del equipo con el café en la mano y la vitrina al lado",
+   ref:"Plano abierto de la barra y luego un plano cerrado por producto, cada uno con su frase entre comillas en el centro. Texto blanco en mayúsculas. 10–15 s, con audio en tendencia.",
+   refs:[{img:"refs/ene/Df5O_eGyCyO.jpg",video:"refs/ene/Df5O_eGyCyO.mp4",url:"https://www.instagram.com/p/Df5O_eGyCyO/",t:"Referencia",d:"Luchis Bakery · When the customer only orders coffee"}],
+   prod:"Sede con la vitrina recién montada: la entrega del café y un plano por producto.",
+   pend:"Qué productos salen y quién entrega el café."},
+  {id:"E5", obj:4, obj2:null, dnum:"05", pilar:4, formato:"Carrusel 1:1", redes:"IG · FB",
+   objetivo:"Que la gente sienta a Amalia como el lugar al que siempre vuelve, para empezar el año.",
+   titulo:"Queremos ser tu lugar de siempre",
+   concepto:"Una frase por lámina, en serif elegante sobre foto real de Amalia con luz cálida, que va construyendo la idea: Amalia es el lugar al que se vuelve. Arranca con una lámina de texto sobre fondo café tostado.",
+   glabel:"Láminas",
+   guion:"1 · Queremos ser más que tu panadería favorita\n(Fondo café tostado, solo texto y el logo)\n\n2 · Queremos ser algo más\n(Dos personas compartiendo en una mesa: café, pan y algo dulce)\n\n3 · Ese plan que siempre funciona\n(Latte art vertiéndose en la taza)\n\n4 · Donde da gusto perder la noción del tiempo\n(Una tajada de torta o una copa de gelato servida)\n\n5 · Tu ratico de tranquilidad en medio del día\n(Un rincón de la sede con luz de la tarde)\n\n6 · Este 2027, queremos ser tu lugar de siempre\n(La taza de café sobre la mesa)",
+   copy:"Lo más lindo de Amalia pasa alrededor de la mesa: el café que se alarga, el pan que se comparte y las caras conocidas que vuelven cada semana 🤎\nNos encanta recibir a quienes vienen por primera vez y ver cómo, de a poquito, Amalia se vuelve parte de sus días.\nEste 2027, queremos ser tu lugar de siempre.\n\n"+SEDES,
+   cta:"Etiqueta a con quien siempre vienes a Amalia",
+   portada:"Queremos ser más que\ntu panadería favorita", portadaNota:"Fondo café tostado, título en mayúsculas miel y la última línea en serif cursiva",
+   ref:"Primera lámina solo texto: título grande en mayúsculas y la última parte en serif cursiva. Las demás con foto real, luz cálida y la frase arriba en serif, con una palabra en cursiva. Logo pequeño arriba en todas. Formato 1:1 (la referencia es 4:5).",
+   refs:[1,2,3,4,5,6].map(n=>({img:`refs/ene/lunet-${n}.png`,ar:"314/418",url:"https://www.instagram.com/p/DgLROGfARWn/",t:`Lámina ${n}`,d:["No queremos ser tu cafetería favorita","Nosotros queremos ser algo más","Queremos ser ese plan que nunca falla","Donde da gusto perder la noción del tiempo","Tu ratito de tranquilidad en medio del día","Queremos ser tu lugar de siempre"][n-1]})),
+   prod:"Sede del parque: fotos con gente real en las mesas, el latte art, el postre y la taza final.",
+   pend:"Fotos con clientes o equipo en las mesas (con permiso). La frase original de la referencia es en negativo (\"No queremos ser tu cafetería favorita\"); la pasamos a afirmativo. Si prefieres la original, se cambia."},
+  {id:"E6", obj:4, obj2:null, dnum:"06", pilar:4, formato:"Reel", redes:"IG · FB · TikTok",
+   objetivo:"Presentar los panes de Amalia y que cada persona encuentre el suyo según el momento.",
+   titulo:"Cada pan tiene su momento",
+   concepto:"Dos formas de hacerla. Opción A, presentación: un pan por toma, con su nombre grande y para qué queda bien. Opción B, tipo receta (ref. La Miguería): una preparación con un pan de Amalia, paso a paso.",
+   guion:"OPCIÓN A · PRESENTACIÓN\n\nTexto en pantalla, un pan por toma:\n\nPan crema: ideal para sánduches\n(El pan partido y el sánduche armado)\n\nPan queso: ideal para el migao\n(El pan entrando en la taza de chocolate)\n\nPan chocolate: para cuando el antojo dulce te ataca\n(El pan partido, con el chocolate a la vista)\n\n[Pan de masa madre: ideal para empezar el año cuidándote]\n\n[Más panes]\n\nCierre: ¿Cuál es el tuyo?\n\n\nOPCIÓN B · TIPO RECETA\n\nTostadas francesas con nuestro [pan crema]\n\n1 · Gancho: el plato terminado con la miel cayendo.\n2 · Los ingredientes sobre la mesa: el pan tajado, huevos, leche, azúcar, canela y mantequilla.\n3 · Bate los huevos con la leche, el azúcar, la canela y una pizca de sal.\n4 · Remoja cada tajada de pan en la mezcla.\n5 · Dóralas en mantequilla por ambos lados.\n6 · Sirve con fresas, azúcar en polvo y miel.\n7 · Cierre: el tenedor cortando la tostada.\n\nEl pan lo consigues en Amalia.",
+   copy:"Cada pan tiene su momento 🥖\nPan crema para tus sánduches, pan queso para el migao y pan chocolate para cuando el antojo dulce te ataca.\n¿Cuál es el tuyo? Cuéntanos en comentarios.\n\n"+SEDES,
+   cta:"Cuéntanos cuál es el tuyo",
+   portada:"Cada pan\ntiene su momento", portadaNota:"Los panes juntos en la estantería de Amalia",
+   ref:"A: una toma por pan con su nombre grande y la frase debajo, 15–25 s. B: igual a La Miguería, primeros planos sobre mesa oscura, gancho con el plato terminado, 30–40 s.",
+   refs:[{img:"refs/ene/DZdGD6RxK-W.jpg",video:"refs/ene/DZdGD6RxK-W.mp4",url:"https://www.instagram.com/p/DZdGD6RxK-W/",t:"Referencia",d:"La Miguería · tostadas francesas con su pan molde"}],
+   prod:"A: sede del parque, cada pan y su momento. B: jornada de recetas, junto con la receta de masa madre.",
+   pend:"Elegir opción A o B. Si es A: qué otros panes entran. Si es B: qué pan y qué receta."},
+  {id:"E7", obj:4, obj2:null, dnum:"07", pilar:4, formato:"Reel", redes:"IG · FB · TikTok",
+   objetivo:"Ponerle cara a Amalia al empezar su año número 11 y agradecer a quienes la acompañan.",
+   titulo:"Un día era un sueño… y hoy empezamos nuestro año número 11",
+   concepto:"Tomas reales del equipo trabajando en producción (horno, gelato, bandejas, despachos) con una sola frase en pantalla, y un cierre de agradecimiento. Corto, sin voz, con música emotiva.",
+   guion:"Texto en pantalla:\n\n1 · Un día estás soñando con tu propia panadería… y otro estás empezando tu año número 11 en Copacabana.\n(Tomas del equipo: el horno, el gelato saliendo de la máquina, las bandejas, un pedido saliendo)\n\n2 · Gracias por acompañarnos.\nVamos por el 2027 🤎\n(El equipo trabajando, con [Liz] en la toma final)",
+   copy:"Hace más de 10 años, Amalia era un sueño en Copacabana 🤎\nHoy empezamos el 2027 con el mismo propósito: hornear cada mañana para ustedes.\nGracias por cada visita, cada pedido y cada recomendación.\nPor muchos años más.\n\n"+SEDES,
+   cta:"Gracias por acompañarnos",
+   portada:"Hoy empezamos nuestro\naño número 11", portadaNota:"El equipo trabajando en el centro de producción",
+   ref:"Tomas reales sin posar, una sola frase blanca en serif centrada y el cierre con una palabra en letra cursiva. 12–15 s.",
+   refs:[{img:"refs/ene/DguzUS2xZtN.jpg",video:"refs/ene/DguzUS2xZtN.mp4",url:"https://www.instagram.com/reel/DguzUS2xZtN/",t:"Referencia",d:"La Porchetta · un día dudas si emprender… y otro celebras 7 años"}],
+   prod:"Jornada 1, La Asunción: el equipo trabajando. También sirven tomas que ya existen (horno de panettones, decoración de tortas, masa madre).",
+   pend:"Quién sale en la toma final (¿Liz?) y confirmar que en enero empieza el año número 11."},
+  {id:"E8", obj:5, obj2:null, dnum:"08", pilar:5, formato:"Reel", redes:"IG · FB · TikTok",
+   objetivo:"Mostrar los sabores de gelato de Amalia que sorprenden.",
+   titulo:"Cualquier día puede mejorar con un helado",
+   concepto:"Una teoría que se comprueba en Amalia: alguien llega, prueba y se muestran los sabores que sorprenden, uno por uno, con su nombre en pantalla.",
+   guion:"Tenemos la teoría de que cualquier día puede mejorar con un helado.\n\nLo comprobamos en Amalia, donde ofrecen gelato italiano de sabores que no vas a ver en otros lugares:\n\nqueso con bocadillo,\npie de limón,\nrollo de canela,\nquipitos…\n\n[más sabores]",
+   copy:"Teoría comprobada: cualquier día mejora con un gelato 🍨\nQueso con bocadillo, pie de limón, rollo de canela, quipitos… ¿con cuál empiezas?\n\n"+SEDES,
+   cta:"Cuéntanos con cuál sabor empiezas",
+   portada:"Cualquier día puede\nmejorar con un helado", portadaNota:"La cuchara con gelato acercándose a la cámara",
+   ref:"Voz en off o persona a cámara, un primer plano por sabor con su nombre en pantalla. 15–25 s.",
+   prod:"Jornada 1, La Asunción: un plano por sabor y alguien probándolo.",
+   pend:"Tu referencia. Lista completa de sabores y si el rollo de canela se quedó en la carta. La frase \"sabores que no vas a ver en otros lugares\" va en negativo; si quieres, se cambia por \"sabores que solo encuentras aquí\"."},
+  {id:"E9", extra:true, obj:4, obj2:null, dnum:"09", pilar:4, formato:"Reel o historia", redes:"IG · FB · TikTok",
+   objetivo:"Un video corto y de humor para compartir y etiquetar, armado con tomas de desayuno que ya existen.",
+   titulo:"Te perdono si me invitas a desayunar en Amalia",
+   concepto:"Una sola frase de humor encima de tomas antojadoras de desayuno en Amalia, pensada para mandársela a alguien. Se arma con material ya grabado: la máquina de espresso, el latte art, la estantería de panes y el waffle.",
+   guion:"Texto en pantalla, fijo todo el video:\n\nTe perdono si me invitas a desayunar en Amalia.\nNo hiciste nada, pero se me antojó 😌\n\nTomas (ya grabadas):\n1 · La máquina de espresso y la leche vaporizándose (IMG_6646)\n2 · El latte art vertiéndose en la taza (IMG_6647)\n3 · La estantería de panes de Amalia (IMG_7836)\n4 · [El waffle o un desayuno servido, del material de la miniserie]",
+   copy:"Mándaselo a esa persona que te debe un desayuno 😂☕\n\n"+SEDES,
+   cta:"Mándaselo a quien te debe un desayuno",
+   portada:"Te perdono si me invitas\na desayunar en Amalia", portadaNota:"El latte art en la taza",
+   ref:"Un solo plano lento recorriendo el producto, o 3–4 tomas suaves, con la frase blanca arriba todo el tiempo y el logo abajo. 8–10 s.",
+   refs:[{img:"refs/ene/DgvwC7thDYf.jpg",video:"refs/ene/DgvwC7thDYf.mp4",url:"https://www.instagram.com/reel/DgvwC7thDYf/",t:"Referencia",d:"El Patio · te perdono si me regalas una burger"}],
+   prod:"Sin jornada: se arma con tomas que ya existen.",
+   pend:"Va como publicación extra, reemplaza alguna de las 8 o sale como historia. La segunda línea es en negativo, que es donde está el chiste; si prefieres, se cambia por \"Tú tranquilo, que el antojo es mío 😌\"."}
+];
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const hl = s => esc(s).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');
+
+function card(p){
+  const pi = PILAR[p.pilar];
+  return `<details class="card" id="${p.id}" data-pilar="${p.pilar}" style="--c:${pi.c}">
+  <summary>
+    <div class="date"><b>${p.dnum}</b><span>Enero</span></div>
+    <div>
+      <h3>${hl(p.titulo)}</h3>
+      <div class="meta">
+        ${p.extra?'<span class="pill oct">Extra · fuera de las 8</span>':''}
+        ${p.sug?'<span class="pill sug">Propuesta · sin referencia</span>':''}
+        <span class="pill objp">Obj. ${String(p.obj).padStart(2,"0")}</span>
+        <span class="pill p">${pi.n}</span>
+        <span class="pill">${p.formato}</span>
+        <span class="pill">${p.redes}</span>
+        ${p.pend?'<span class="pill warn">Falta un dato</span>':''}
+      </div>
+    </div>
+    <span class="chev">⌄</span>
+  </summary>
+  <div class="body">
+    <div>
+      <div class="field"><label>Objetivo</label><p><b>${String(p.obj).padStart(2,"0")} · ${OBJ[p.obj].n}</b>${p.obj2?` · también apoya ${String(p.obj2).padStart(2,"0")} · ${OBJ[p.obj2].n}`:""}<br>${p.objetivo}</p></div>
+      <div class="field"><label>Concepto</label><p>${hl(p.concepto)}</p></div>
+      ${p.guion?`<div class="field"><label>${p.glabel||"Guion"}</label><div class="copy">${hl(p.guion)}</div></div>`:""}
+      <div class="field"><label>Copy</label><div class="copy"><button class="cpbtn" data-copy="${p.id}">Copiar</button>${hl(p.copy)}</div></div>
+      <div class="field"><label>Llamado a la acción</label><p>${p.cta}</p></div>
+    </div>
+    <div>
+      <div class="field"><label>Portada</label><div class="portada">${hl(p.portada).replace(/\n/g,"<br>")}<small>${p.portadaNota}</small></div></div>
+      <div class="field"><label>Referencia visual</label><p>${p.ref}</p></div>
+      <div class="field"><label>Producción</label><p>${p.prod}</p></div>
+      ${p.pend?`<div class="note"><b>Pendiente:</b> ${hl(p.pend)}</div>`:''}
+    </div>
+  </div>
+  ${p.refs?`<div class="refs-wide"><label>Referencias</label><div class="refs">${p.refs.map(r=>`<div class="ref">${r.video?`<video src="${r.video}" poster="${r.img}" controls playsinline preload="none"></video>`:`<img src="${r.img}" alt="${r.t}" loading="lazy" ${r.ar?`style="aspect-ratio:${r.ar}"`:''}>`}<span><b>${r.t}</b>${r.d}<a href="${r.url}" target="_blank" rel="noopener">Ver en Instagram ↗</a></span></div>`).join("")}</div></div>`:`<div class="refs-wide"><label>Referencia</label><div class="note"><b>Falta la referencia.</b> Esta pieza es una propuesta: se le pone la vista previa cuando llegue tu referencia.</div></div>`}
+</details>`;
+}
+
+function renderCards(f){
+  document.getElementById("cards").innerHTML = PIEZAS.filter(p=>f==="all"||String(p.obj)===f).map(card).join("");
+  document.querySelectorAll(".cpbtn").forEach(b=>b.onclick=e=>{
+    e.preventDefault();
+    const p = PIEZAS.find(x=>x.id===b.dataset.copy);
+    const done=()=>{b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar",1500)};
+    try{navigator.clipboard.writeText(p.copy).then(done,()=>{})}catch(err){}
+  });
+}
+const F = [["all","Todas"],["1","01 · Para tu negocio"],["2","02 · Masa madre"],["3","03 · Recetas"],["4","04 · Tu lugar de siempre"],["5","05 · Gelato"]];
+document.getElementById("filters").innerHTML = F.map(([k,n],i)=>`<button data-f="${k}" class="${i?"":"on"}">${n}</button>`).join("");
+document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); renderCards(b.dataset.f);
+});
+renderCards("all");
+const chipP = p => `<a class="ochip" href="#${p.id}" data-open="${p.id}" style="--c:${PILAR[p.pilar].c}"><small>${p.sug?"Propuesta · ":""}${p.formato}</small>${esc(p.titulo.replace(/\[|\]/g,""))}</a>`;
+document.getElementById("objs").innerHTML = Object.entries(OBJ).map(([k,o])=>{
+  const pr = PIEZAS.filter(p=>p.obj==k), se = PIEZAS.filter(p=>p.obj2==k);
+  return `<div class="obj"><div class="num">0${k}</div><h3>${o.n}</h3><p>${OBJ_WHY[k]}</p><div class="ps">${pr.length} pieza${pr.length>1?"s":""}</div>${pr.map(chipP).join("")}${se.length?`<div class="ps sec">También lo apoyan</div>${se.map(chipP).join("")}`:""}</div>`;
+}).join("");
+
+document.addEventListener("click",e=>{
+  const a = e.target.closest("[data-open]"); if(!a) return;
+  document.querySelectorAll("#filters button")[0].click();
+  const el = document.getElementById(a.dataset.open); if(el) el.open = true;
+});
+</script>
+</body>
+</html>
