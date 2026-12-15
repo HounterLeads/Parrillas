@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cygnus · Estrategia de pauta enero 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --greige:#D4BEB3; --crema:#F2ECE6; --tinta:#4A3B33; --medio:#8A6F60; --suave:#B39A8C;
+  --claro:#E9DDD5; --oliva:#7F8A5F; --blanco:#FBF8F5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--tinta);font-family:'Montserrat',system-ui,sans-serif;color:var(--tinta);overflow:hidden}
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+  padding:clamp(28px,6vh,72px) clamp(24px,7vw,110px) clamp(70px,11vh,110px);background:var(--crema);overflow-y:auto}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+.slide.oscura{background:var(--tinta);color:var(--crema)}
+.slide.greige{background:var(--greige)}
+.ceja{font-size:clamp(11px,1.2vw,14px);letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--medio);margin-bottom:clamp(10px,2vh,18px)}
+.oscura .ceja{color:var(--greige)}
+h1{font-weight:300;font-size:clamp(34px,6vw,84px);line-height:1.02;letter-spacing:-.02em}
+h2{font-weight:400;font-size:clamp(24px,3.6vw,48px);line-height:1.1;letter-spacing:-.015em;margin-bottom:clamp(14px,3vh,30px);max-width:28ch}
+h2 b,h1 b{font-weight:700}
+p.lead{font-size:clamp(15px,1.7vw,21px);line-height:1.5;max-width:60ch;color:var(--medio)}
+.oscura p.lead{color:var(--greige)}
+.logo{height:clamp(40px,7vh,70px);width:auto;margin-bottom:clamp(20px,5vh,50px);align-self:flex-start}
+.fila{display:flex;gap:clamp(14px,2.4vw,34px);flex-wrap:wrap;align-items:stretch}
+.tarjeta{flex:1 1 0;min-width:200px;background:var(--blanco);border-radius:18px;padding:clamp(16px,2.4vw,30px)}
+.greige .tarjeta{background:var(--crema)}
+.tarjeta .num{font-size:clamp(26px,3.4vw,46px);font-weight:300;letter-spacing:-.02em;line-height:1}
+.tarjeta .tit{font-weight:600;font-size:clamp(14px,1.4vw,18px);margin-bottom:6px}
+.tarjeta .txt{font-size:clamp(13px,1.25vw,16px);line-height:1.45;color:var(--medio);margin-top:8px}
+.nota{margin-top:clamp(14px,3vh,28px);font-size:clamp(13px,1.3vw,17px);line-height:1.5;border-left:3px solid var(--tinta);padding:4px 0 4px 16px;max-width:70ch}
+.oscura .nota{border-color:var(--greige)}
+/* barras meses */
+.barras{display:flex;align-items:flex-end;gap:clamp(4px,1vw,14px);height:clamp(150px,34vh,300px);margin-top:10px}
+.barras .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.barras .col{width:100%;background:var(--suave);border-radius:6px 6px 0 0}
+.barras .b.ene .col{background:var(--tinta)}
+.barras .b.dic .col{background:var(--greige)}
+.barras .v{font-size:clamp(10px,1.1vw,14px);font-weight:600;margin-bottom:5px}
+.barras .m{font-size:clamp(9px,1vw,13px);color:var(--medio);margin-top:6px;text-transform:uppercase;letter-spacing:.08em}
+/* reparto */
+.reparto{display:flex;height:clamp(26px,5vh,44px);border-radius:10px;overflow:hidden;gap:2px;margin-bottom:clamp(14px,3vh,26px)}
+.reparto i{display:block;height:100%}
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:clamp(10px,1.6vw,18px) clamp(18px,3vw,40px)}
+.item{display:grid;grid-template-columns:16px 1fr auto;gap:12px;align-items:start}
+.item .dot{width:14px;height:14px;border-radius:4px;margin-top:4px}
+.item .n{font-weight:600;font-size:clamp(14px,1.4vw,18px)}
+.item .d{font-size:clamp(12px,1.15vw,15px);color:var(--medio);line-height:1.4;margin-top:2px}
+.item .m{font-weight:600;font-size:clamp(14px,1.4vw,18px);white-space:nowrap;text-align:right}
+.item .m small{display:block;font-weight:400;color:var(--medio);font-size:.78em}
+/* campañas */
+.grupo{margin-bottom:clamp(10px,2vh,20px)}
+.grupo h3{font-size:clamp(11px,1.1vw,13px);letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--medio);margin-bottom:8px}
+.camp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.camp>div{background:var(--blanco);border-radius:14px;padding:12px 16px}
+.camp .t{font-weight:600;font-size:clamp(13px,1.3vw,17px)}
+.camp .s{font-size:clamp(12px,1.1vw,14px);color:var(--medio);line-height:1.35;margin:3px 0 6px}
+.camp .p{font-weight:600;font-size:clamp(13px,1.3vw,16px)}
+/* calendario */
+.cal{display:grid;grid-template-columns:5fr 7fr 14fr 7fr;gap:6px;margin-top:6px}
+@media(max-width:760px){.cal{grid-template-columns:1fr}}
+.cal>div{background:var(--blanco);border-radius:14px;padding:clamp(12px,1.8vw,22px)}
+.cal>div.pico{background:var(--tinta);color:var(--crema)}
+.cal .f{font-size:clamp(11px,1.1vw,13px);letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--medio)}
+.cal .pico .f{color:var(--greige)}
+.cal .q{font-weight:600;font-size:clamp(15px,1.6vw,21px);margin:6px 0}
+.cal .x{font-size:clamp(12px,1.15vw,15px);line-height:1.45}
+/* embudo */
+.pasos{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.pasos .paso{flex:1 1 180px;border-radius:16px;padding:clamp(14px,2vw,24px);background:rgba(242,236,230,.08);border:1px solid rgba(212,190,179,.35)}
+.pasos .num{font-size:clamp(22px,2.9vw,40px);font-weight:300;line-height:1;white-space:nowrap}
+.pasos .t{font-size:clamp(12px,1.2vw,15px);color:var(--greige);margin-top:8px;line-height:1.4}
+.check{list-style:none;display:grid;gap:clamp(6px,1.2vh,10px);max-width:1000px}
+.check li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;background:var(--crema);border-radius:14px;padding:clamp(8px,1.1vw,13px) clamp(14px,2vw,22px);font-size:clamp(13px,1.25vw,16px);line-height:1.4}
+.check li b{font-weight:600}
+.check .k{font-weight:700;color:var(--medio)}
+.check .cuando{font-size:.82em;font-weight:600;color:var(--medio);white-space:nowrap}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,40px);z-index:5;pointer-events:none}
+.nav>*{pointer-events:auto}
+.btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--medio);background:var(--crema);color:var(--tinta);font-size:20px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--greige)}
+.btn:focus-visible{outline:3px solid var(--oliva);outline-offset:2px}
+.cuenta{font-size:13px;letter-spacing:.14em;font-weight:600;color:var(--medio);background:var(--crema);padding:6px 14px;border-radius:20px}
+
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,26px)}
+@media(max-width:760px){.dos{grid-template-columns:1fr}}
+.caja{background:var(--blanco);border-radius:16px;padding:clamp(14px,2vw,24px)}
+.greige .caja{background:var(--crema)}
+.caja h3{font-size:clamp(11px,1.1vw,13px);letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--medio);margin-bottom:10px}
+.caja ul{list-style:none;display:grid;gap:8px}
+.caja li{font-size:clamp(13px,1.25vw,16px);line-height:1.4;padding-left:16px;position:relative}
+.caja li:before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--medio)}
+.caja li b{font-weight:600}
+.caja li a,.ideas a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.caja.si{border-top:4px solid var(--oliva)}.caja.no{border-top:4px solid var(--suave)}
+table.t{width:100%;border-collapse:collapse;font-size:clamp(12px,1.2vw,15px);background:var(--blanco);border-radius:14px;overflow:hidden}
+table.t th{text-align:left;font-size:clamp(10px,1vw,12px);letter-spacing:.14em;text-transform:uppercase;color:var(--medio);padding:10px 14px;font-weight:600}
+table.t td{padding:8px 14px;border-top:1px solid var(--claro)}
+table.t tr.yo td{background:var(--tinta);color:var(--crema);font-weight:600}
+.ruta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.ruta{grid-template-columns:1fr}}
+.ruta>div{background:var(--blanco);border-radius:16px;padding:clamp(12px,1.8vw,22px)}
+.ruta .k{font-size:clamp(11px,1.1vw,13px);letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--medio)}
+.ruta .q{font-weight:600;font-size:clamp(15px,1.6vw,21px);margin:6px 0}
+.ruta .x{font-size:clamp(12px,1.15vw,15px);line-height:1.45;color:var(--medio)}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;font-size:clamp(12px,1.15vw,15px);line-height:1.35}
+@media(max-width:760px){.ideas{grid-template-columns:1fr}}
+.ideas>div{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--claro)}
+.ideas .f{font-size:.78em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--medio);min-width:74px;padding-top:2px}
+.ideas b{font-weight:600}.ideas small{display:block;color:var(--medio)}
+.aviso{display:inline-block;background:var(--tinta);color:var(--crema);font-size:clamp(11px,1.05vw,13px);font-weight:600;padding:6px 12px;border-radius:20px;margin-bottom:12px}
+.sem{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:0;background:var(--blanco);border-radius:14px;overflow:hidden;font-size:clamp(11.5px,1.12vw,14.5px);line-height:1.35}
+.sem>div{padding:9px 13px;border-top:1px solid var(--claro)}
+.sem .h{font-size:clamp(10px,1vw,12px);letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--medio);border-top:0}
+.sem .w{font-weight:600;white-space:nowrap}
+h2.ancho{max-width:34ch}
+
+.slide.conFoto{padding-right:calc(40% + clamp(24px,4vw,60px))}
+img.lado{position:absolute;right:0;top:0;height:100%;width:40%;object-fit:cover}
+.oscura img.lado{opacity:.82}
+@media(max-width:760px){.slide.conFoto{padding-right:clamp(24px,7vw,110px)}img.lado{display:none}}
+.tira{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.2vw,16px)}
+.tira.c4{grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,22px)}
+@media(max-width:760px){.tira,.tira.c4{grid-template-columns:repeat(2,1fr)}}
+.pz{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--blanco);border-radius:14px;overflow:hidden}
+.pz img{width:100%;height:clamp(100px,21vh,165px);object-fit:cover;display:block}
+.c4 .pz img{height:clamp(150px,36vh,270px)}
+.pz div{padding:9px 11px 11px}
+.pz .a{font-size:clamp(10px,.95vw,12px);font-weight:700;letter-spacing:.06em;color:var(--medio);text-transform:uppercase}
+.pz .b{font-weight:600;font-size:clamp(12px,1.15vw,15px);line-height:1.25;margin:3px 0}
+.pz .c{font-size:clamp(11px,1.02vw,13.5px);color:var(--medio);line-height:1.35}
+.ads{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,14px)}
+@media(max-width:760px){.ads{grid-template-columns:1fr}}
+.ad{background:var(--blanco);border-radius:14px;padding:clamp(11px,1.4vw,17px)}
+.greige .ad{background:var(--crema)}
+.ad .a{font-size:clamp(10px,.95vw,12px);font-weight:700;letter-spacing:.1em;color:var(--medio);text-transform:uppercase}
+.ad .b{font-weight:600;font-size:clamp(14px,1.4vw,18px);line-height:1.2;margin:4px 0 5px}
+.ad .c{font-size:clamp(11.5px,1.08vw,14px);color:var(--medio);line-height:1.38}
+.ad .g{font-size:clamp(11.5px,1.08vw,14px);line-height:1.35;margin-top:6px;font-weight:500}
+
+.slide{justify-content:safe center;padding-top:clamp(22px,5vh,54px)}
+.slide.centro{justify-content:center}
+h2{font-size:clamp(22px,3.1vw,42px);margin-bottom:clamp(10px,2.2vh,22px);max-width:34ch}
+.sub{font-size:clamp(13px,1.35vw,17px);line-height:1.45;color:var(--medio);max-width:86ch;margin:-6px 0 clamp(10px,2vh,18px)}
+.oscura .sub{color:var(--greige)}
+.g{display:grid;gap:clamp(8px,1.1vw,14px)}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.c{background:var(--blanco);border-radius:16px;padding:clamp(12px,1.5vw,20px)}
+.greige .c{background:var(--crema)}
+.oscura .c{background:rgba(242,236,230,.08);border:1px solid rgba(212,190,179,.35)}
+.c .k{font-size:clamp(10px,.95vw,12px);letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--medio)}
+.oscura .c .k{color:var(--greige)}
+.c .t{font-weight:600;font-size:clamp(14px,1.45vw,19px);line-height:1.2;margin:4px 0}
+.c .x{font-size:clamp(12px,1.12vw,14.5px);line-height:1.42;color:var(--medio)}
+.oscura .c .x{color:var(--claro)}
+.c .n{font-size:clamp(24px,3vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.c .f{font-size:clamp(10px,.9vw,12px);color:var(--suave);margin-top:6px}
+.ok{color:var(--oliva)}.mal{color:#A3573F}
+/* barras de costo */
+.cost{display:flex;align-items:flex-end;gap:clamp(8px,1.6vw,22px);height:clamp(150px,36vh,290px)}
+.cost .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.cost .col{width:100%;border-radius:8px 8px 0 0;background:var(--suave)}
+.cost .b.alto .col{background:#A3573F}
+.cost .b.bajo .col{background:var(--oliva)}
+.cost .v{font-weight:600;font-size:clamp(13px,1.5vw,20px);margin-bottom:5px}
+.cost .m{font-size:clamp(10px,1vw,13px);color:var(--medio);margin-top:6px;text-transform:uppercase;letter-spacing:.08em;text-align:center}
+.cost .m small{display:block;text-transform:none;letter-spacing:0;font-size:.95em}
+.dos{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(16px,3vw,40px);align-items:end}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}
+/* anuncios propios */
+.av{display:grid;grid-template-columns:clamp(54px,6.4vw,84px) 1fr;gap:12px;align-items:center;background:var(--blanco);border-radius:16px;padding:10px 14px 10px 10px}
+.greige .av{background:var(--crema)}
+.av img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}
+.av .t{font-weight:600;font-size:clamp(13px,1.3vw,16.5px);line-height:1.2}
+.av .d{font-weight:600;font-size:clamp(12px,1.15vw,15px);margin:3px 0}
+.av .x{font-size:clamp(11.5px,1.05vw,13.5px);line-height:1.38;color:var(--medio)}
+/* referentes */
+.rf{background:var(--blanco);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.rf img{width:100%;height:clamp(110px,25vh,200px);object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--claro)}
+.rf div{padding:10px 14px 12px !important}.rf .k,.rf .t,.rf .x{padding:0 !important}
+.rf .k{font-size:clamp(10px,.95vw,12px);letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--medio)}
+.rf .t{font-weight:600;font-size:clamp(13px,1.25vw,16px);line-height:1.22;margin:3px 0}
+.rf .x{font-size:clamp(11.5px,1.05vw,13.5px);line-height:1.38;color:var(--medio)}
+.rf:hover{outline:2px solid var(--medio)}
+/* antes / despues */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(10px,2vw,26px);align-items:stretch}
+@media(max-width:820px){.vs{grid-template-columns:1fr}}
+.vs .fl{align-self:center;font-size:clamp(22px,3vw,40px);font-weight:300;color:var(--greige)}
+.cajas{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.cajas i{display:block;height:clamp(18px,3.2vh,28px);border-radius:5px;background:var(--greige);opacity:.75}
+.cajas.gr i{opacity:1}
+/* anuncio por campaña */
+.pc{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;background:var(--blanco);border-radius:14px;padding:9px 14px}
+.pc b.q{font-size:clamp(9.5px,.85vw,11px);letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap;align-self:start;margin-top:2px}
+.q.sigue{background:#E3E7D6;color:#55603A}.q.nuevo{background:var(--tinta);color:var(--crema)}.q.vuelve{background:var(--blanco);color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--medio)}
+.pc .t{font-weight:600;font-size:clamp(13px,1.25vw,16px);line-height:1.2}
+.pc .x{font-size:clamp(11.5px,1.05vw,13.5px);line-height:1.36;color:var(--medio);grid-column:2}
+.ley{display:flex;gap:14px;flex-wrap:wrap;font-size:clamp(11px,1vw,13px);color:var(--medio);margin:0 0 10px;align-items:center}
+.ley b.q{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:20px}
+.nota{margin-top:clamp(10px,2vh,18px);font-size:clamp(12.5px,1.2vw,15.5px)}
+
+h2{max-width:26ch}
+.B{background:var(--blanco);border-radius:18px;padding:clamp(16px,2.2vw,30px)}
+.greige .B{background:var(--crema)}
+.oscura .B{background:rgba(242,236,230,.08);border:1px solid rgba(212,190,179,.35)}
+.B .n{font-size:clamp(30px,4.2vw,58px);font-weight:300;letter-spacing:-.02em;line-height:1;white-space:nowrap;margin-bottom:10px}
+.B .t{font-weight:600;font-size:clamp(17px,1.9vw,25px);line-height:1.2;margin-bottom:8px}
+.B .x{font-size:clamp(14px,1.45vw,19px);line-height:1.45;color:var(--medio)}
+.oscura .B .x{color:var(--claro)}
+.gB{display:grid;gap:clamp(10px,1.4vw,18px)}
+.fuente{font-size:clamp(10.5px,.95vw,12.5px);color:var(--suave);margin-top:clamp(10px,2vh,18px)}
+.frase{font-size:clamp(16px,1.9vw,25px);line-height:1.4;max-width:46ch;margin-top:clamp(12px,2.6vh,26px)}
+.av{padding:12px 16px 12px 12px;grid-template-columns:clamp(60px,7vw,92px) 1fr}
+.av .t{font-size:clamp(15px,1.6vw,21px)}
+.av .d{font-size:clamp(14px,1.45vw,19px);margin-top:5px}
+.pc{padding:clamp(10px,1.4vw,18px) clamp(12px,1.6vw,20px);align-items:center;align-content:center}.pc b.q{align-self:center;margin-top:0}
+.pc .t{font-size:clamp(15px,1.6vw,21px)}
+.pc .x{font-size:clamp(13px,1.25vw,16px)}
+.ley{font-size:clamp(12px,1.15vw,15px);margin-bottom:14px}
+.emb{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(18px,3vw,44px);align-items:center}@media(max-width:820px){.emb{grid-template-columns:1fr}}
+.tubo{display:flex;flex-direction:column;align-items:center;gap:6px}
+.et{background:var(--greige);border-radius:12px;padding:clamp(8px,1.4vh,14px) 14px;text-align:center;min-height:clamp(40px,7.4vh,62px);display:flex;flex-direction:column;justify-content:center}
+.et b{font-weight:600;font-size:clamp(14px,1.5vw,19px);white-space:nowrap}.et span{font-size:clamp(11.5px,1.1vw,14px);color:var(--medio)}
+.et.fin{background:var(--tinta);color:var(--crema)}
+.fugas{display:grid;gap:clamp(8px,1.2vw,14px)}
+.fuga{background:var(--blanco);border-left:5px solid #A3573F;border-radius:14px;padding:clamp(10px,1.4vw,18px) clamp(14px,1.8vw,22px)}
+.fuga .t{font-weight:600;font-size:clamp(16px,1.7vw,22px)}.fuga .x{font-size:clamp(13px,1.3vw,17px);color:var(--medio);line-height:1.4;margin-top:4px}
+.pc.conRef{grid-template-columns:auto 1fr auto}.pc .rt{grid-column:3;grid-row:1 / span 2;align-self:center;display:block;width:clamp(42px,4.4vw,58px);border-radius:10px;overflow:hidden;line-height:0}.pc .rt img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 80%}.pc .rt:hover{outline:2px solid var(--medio)}.pc .x b{font-weight:600;color:var(--tinta)}.pc .x i{font-style:normal;color:var(--suave)}.g3 .pc .t{font-size:clamp(14px,1.4vw,18px)}.g3 .pc .rt{width:clamp(44px,4.6vw,60px)}.g3 .pc{padding:clamp(8px,1.1vw,14px) clamp(10px,1.3vw,16px)}
+.rf .t{font-size:clamp(14px,1.45vw,19px)}
+.rf .x{font-size:clamp(12.5px,1.2vw,15.5px)}
+.gB:has(.linea){gap:clamp(6px,1vh,10px)}.linea{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:var(--crema);border-radius:16px;padding:clamp(6px,1.1vh,12px) clamp(16px,2.2vw,28px)}
+.linea .t{font-weight:600;font-size:clamp(16px,1.8vw,23px)}
+.linea .x{font-size:clamp(13px,1.3vw,17px);color:var(--medio);margin-top:3px}
+.linea .m{font-weight:300;font-size:clamp(22px,2.8vw,38px);white-space:nowrap;letter-spacing:-.02em}
+.check li{font-size:clamp(15px,1.55vw,20px);padding:clamp(11px,1.5vw,17px) clamp(16px,2.2vw,26px)}
+.cal .x{font-size:clamp(13px,1.3vw,17px)}
+.pasos .t{font-size:clamp(14px,1.45vw,19px)}
+.pasos .num{font-size:clamp(26px,3.6vw,50px)}
+.vs .B .t{font-size:clamp(20px,2.4vw,32px)}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+<section class="slide greige conFoto centro on"><img class="lado" src="cygnus-enero-media/fotos/f146.jpg" alt="Clase en Cygnus"><img class="logo" src="cygnus-2skin-assets/cygnus-logo.png" alt="Cygnus"><div class="ceja">Estrategia de pauta · enero 2027</div><h1>Más personas escribiendo,<br><b>a mejor costo</b></h1></section>
+<section class="slide "><div class="ceja">Qué pasó</div><h2>Cada persona que escribe nos cuesta <b>el doble</b> que en julio</h2>
+<div class="cost" style="max-width:860px"><div class="b bajo"><span class="v">$1.676</span><div class="col" style="height:35.5%"></div><span class="m">Jul</span></div><div class="b bajo"><span class="v">$1.927</span><div class="col" style="height:40.9%"></div><span class="m">Ago</span></div><div class="b "><span class="v">$2.386</span><div class="col" style="height:50.6%"></div><span class="m">Sep</span></div><div class="b "><span class="v">$2.677</span><div class="col" style="height:56.8%"></div><span class="m">Oct</span></div><div class="b alto"><span class="v">$3.678</span><div class="col" style="height:78.0%"></div><span class="m">Nov</span></div><div class="b alto"><span class="v">$3.676</span><div class="col" style="height:78.0%"></div><span class="m">Dic</span></div></div>
+<p class="frase">Y escriben la mitad: de <b>808</b> personas en julio a <b>392</b> en noviembre.</p></section>
+<section class="slide greige"><div class="ceja">Por qué subió</div><h2>Tres razones, <b>las tres tienen arreglo</b></h2>
+<div class="gB g3">
+<div class="B"><div class="t">La plata quedó muy repartida</div><div class="x">Cada campaña está partida en dos o tres grupos. A cada grupo le llegan $5.000 al día: muy poco para que Meta aprenda.</div></div>
+<div class="B"><div class="t">Los anuncios se parecen</div><div class="x">El mejor video corre desde julio y varios dicen lo mismo. La gente ya los vio.</div></div>
+<div class="B"><div class="t">Fin de año es caro</div><div class="x">Las promociones costaron el doble, y noviembre y diciembre son los meses más caros para anunciar.</div></div>
+</div></section>
+<section class="slide "><div class="ceja">La conversión</div><h2>La gente que escribe es igual de buena. <b>Llega menos.</b></h2>
+<div class="gB g2">
+<div class="B"><div class="n">1 de 4</div><div class="t">En julio y en noviembre conversan igual</div><div class="x">1 de cada 4 personas pasa de tres mensajes, antes y ahora.</div></div>
+<div class="B"><div class="n">Chat → venta</div><div class="t">Falta ver qué pasa después del chat</div><div class="x">Una hoja semanal por sede: cuántas agendan, cuántas asisten y cuántas compran.</div></div>
+</div></section>
+<section class="slide greige"><div class="ceja">Qué recomienda Meta hoy</div><h2>Tres cosas que <b>bajan el costo</b></h2>
+<div class="gB g3">
+<div class="B"><div class="t">Pocos grupos con buena plata</div><div class="x">Un grupo necesita unas 50 respuestas por semana. Por debajo, paga cerca de 28 % más.</div></div>
+<div class="B"><div class="t">Anuncios distintos entre sí</div><div class="x">Si dos anuncios se parecen, Meta los trata como uno solo.</div></div>
+<div class="B"><div class="t">Video con gente real</div><div class="x">Video vertical con sonido y alumnas o coaches hablando: cuesta cerca de 35 % menos que una imagen.</div></div>
+</div>
+<p class="fuente">Fuentes: Meta (octubre de 2026), Marketing Brew, New Engen.</p></section>
+<section class="slide oscura"><div class="ceja">Qué se viene en 2027</div><h2>En qué <b>hay que pensar</b></h2>
+<div class="gB g3">
+<div class="B"><div class="t">Anunciar sube de precio</div><div class="x">Meta cobra 14 % más que hace un año. Enero es el mes barato: hay que aprovecharlo.</div></div>
+<div class="B"><div class="t">Pilates, fuerza y sauna crecen</div><div class="x">Pilates es la clase más reservada por cuarto año. Fuerza y sauna son lo que más sube. Cygnus tiene las tres.</div></div>
+<div class="B"><div class="t">Meta hace cada vez más sola</div><div class="x">Lo que queda en nuestras manos: buen contenido, buena oferta y saber cuánto se vende.</div></div>
+</div>
+<p class="fuente">Fuentes: Meta (resultados de octubre de 2026), ClassPass 2026, ACSM 2027. El dato de enero barato es de Estados Unidos.</p></section>
+<section class="slide "><div class="ceja">El cambio de enero</div><h2>Las mismas 4 campañas, <b>con más fuerza cada una</b></h2>
+<div class="vs">
+<div class="B"><div class="k" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--medio)">Hoy</div><div class="t">4 campañas partidas en 8 grupos</div><div class="cajas"><i style="width:11%"></i><i style="width:11%"></i><i style="width:11%"></i><i style="width:11%"></i><i style="width:11%"></i><i style="width:11%"></i><i style="width:11%"></i><i style="width:11%"></i></div><div class="x">$5.000 al día por grupo.</div></div>
+<div class="fl">→</div>
+<div class="B"><div class="k" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--medio)">Enero</div><div class="t">4 campañas, un solo grupo cada una</div><div class="cajas gr"><i style="width:23%"></i><i style="width:23%"></i><i style="width:23%"></i><i style="width:23%"></i></div><div class="x">$21.000 al día por grupo. Cuatro veces más.</div></div>
+</div>
+<p class="frase">Pilates y Barre siguen aparte en cada sede, cada una con su plata asegurada.</p></section>
+<section class="slide "><div class="ceja">Anuncios de hoy</div><h2>Los que <b>se quedan</b></h2>
+<div class="g g2">
+<div class="av"><img src="cygnus-enero-media/pauta/ad-v_cp_wunda_beneficios_poblado.jpg" alt=""><div><div class="t">Wunda · beneficios</div><div class="d ok">$2.108 · el mejor de la cuenta</div></div></div>
+<div class="av"><img src="cygnus-enero-media/pauta/ad-v_agenda1_frio.jpg" alt=""><div><div class="t">Agenda tu clase · Reformer</div><div class="d ok">$2.341 · el que más gente trae</div></div></div>
+<div class="av"><img src="cygnus-enero-media/pauta/ad-v_cp_sculpt_beneficios_laureles.jpg" alt=""><div><div class="t">Sculpt · beneficios</div><div class="d ok">$2.772 · el que mejor conversa</div></div></div>
+<div class="av"><img src="cygnus-enero-media/pauta/ad-a_cualquier_edad_ig_look.jpg" alt=""><div><div class="t">A cualquier edad</div><div class="d ok">$3.223 · conversaciones largas</div></div></div>
+<div class="av"><img src="cygnus-enero-media/pauta/ad-v_semana_prueba_frio.jpg" alt=""><div><div class="t">Semana de Prueba · vuelve</div><div class="d ok">$1.550 en octubre · el más barato</div></div></div>
+<div class="av"><img src="cygnus-enero-media/pauta/ad-p_262502.jpg" alt=""><div><div class="t">Embarazadas · vuelve si la clase sigue</div><div class="d ok">$2.034 a $2.565 durante cuatro meses</div></div></div>
+</div>
+<p class="fuente">El valor es lo que cuesta cada persona que escribe con ese anuncio.</p></section>
+<section class="slide greige"><div class="ceja">La estrategia por sede</div><h2><b>Laureles</b> · $2.500.000</h2>
+<div class="gB">
+<div class="linea"><div><div class="t">Pilates Reformer</div><div class="x">Campaña propia de clase de prueba.</div></div><div class="m">$650.000</div></div>
+<div class="linea"><div><div class="t">Barre y Sculpt</div><div class="x">Campaña propia, con la misma plata que Pilates.</div></div><div class="m">$650.000</div></div>
+<div class="linea"><div><div class="t">Traer de vuelta</div><div class="x">Exalumnas y quienes escribieron o probaron en esta sede.</div></div><div class="m">$325.000</div></div>
+<div class="linea"><div><div class="t">Visitas al perfil</div><div class="x">Igual que hoy. Se comparte entre las dos sedes.</div></div><div class="m">$412.500</div></div>
+<div class="linea"><div><div class="t">Google</div><div class="x">Prueba: quien busca clases cerca de la sede.</div></div><div class="m">$250.000</div></div>
+<div class="linea"><div><div class="t">Reserva</div><div class="x">Entra a mitad de mes a la campaña que mejor vaya.</div></div><div class="m">$212.500</div></div>
+</div></section>
+<section class="slide greige"><div class="ceja">Qué anuncio va en cada campaña</div><h2><b>Laureles</b> · dos campañas</h2><div class="ley"><span><b class="q sigue">Sigue</b> ya corre y rinde</span><span><b class="q vuelve">Vuelve</b> rindió y está apagado</span><span><b class="q nuevo">Nuevo</b> idea para grabar</span></div>
+<div class="g g2">
+<div class="g" style="align-content:start"><div class="ceja" style="margin:0">Campaña Pilates · $650.000</div><div class="pc"><b class="q sigue">Sigue</b><div class="t">Agenda tu clase · Reformer</div></div><div class="pc"><b class="q sigue">Sigue</b><div class="t">A cualquier edad</div></div><div class="pc conRef"><b class="q nuevo">Nuevo</b><div class="t">Tu primera clase en Reformer</div><div class="x"><b>Referente: On Shape Pilates</b></div><a class="rt" href="https://www.facebook.com/ads/library/?id=28567270496284045" target="_blank" rel="noopener" title="Abrir referente"><img src="cygnus-enero-media/pauta/ref-onshape.jpg" alt="Referente On Shape Pilates"></a></div><div class="pc conRef"><b class="q nuevo">Nuevo</b><div class="t">Una alumna te cuenta</div><div class="x"><b>Referente: Hikari Studio</b></div><a class="rt" href="https://www.facebook.com/ads/library/?id=1084944497327853" target="_blank" rel="noopener" title="Abrir referente"><img src="cygnus-enero-media/pauta/ref-hikari50.jpg" alt="Referente Hikari Studio"></a></div></div>
+<div class="g" style="align-content:start"><div class="ceja" style="margin:0">Campaña Barre y Sculpt · $650.000</div><div class="pc"><b class="q sigue">Sigue</b><div class="t">Sculpt · beneficios</div></div><div class="pc"><b class="q nuevo">Nuevo</b><div class="t">Barre en 15 segundos</div><div class="x">Una clase con música y tres beneficios. <i>Sin referente todavía</i></div></div><div class="pc"><b class="q nuevo">Nuevo</b><div class="t">Qué es Barre, explicado fácil</div><div class="x">Para quien nunca lo ha probado. <i>Sin referente todavía</i></div></div></div>
+</div></section>
+<section class="slide greige"><div class="ceja">La estrategia por sede</div><h2><b>El Poblado</b> · $2.500.000</h2>
+<div class="gB">
+<div class="linea"><div><div class="t">Pilates Reformer</div><div class="x">Campaña propia de clase de prueba.</div></div><div class="m">$650.000</div></div>
+<div class="linea"><div><div class="t">Clases generales</div><div class="x">Wunda, HIIT, Funcional y Barre. Misma plata que Pilates.</div></div><div class="m">$650.000</div></div>
+<div class="linea"><div><div class="t">Traer de vuelta</div><div class="x">Exalumnas y quienes escribieron o probaron en esta sede.</div></div><div class="m">$325.000</div></div>
+<div class="linea"><div><div class="t">Visitas al perfil</div><div class="x">Igual que hoy. Se comparte entre las dos sedes.</div></div><div class="m">$412.500</div></div>
+<div class="linea"><div><div class="t">Google</div><div class="x">Prueba: quien busca clases cerca de la sede.</div></div><div class="m">$250.000</div></div>
+<div class="linea"><div><div class="t">Reserva</div><div class="x">Entra a mitad de mes a la campaña que mejor vaya.</div></div><div class="m">$212.500</div></div>
+</div></section>
+<section class="slide greige"><div class="ceja">Qué anuncio va en cada campaña</div><h2><b>El Poblado</b> · dos campañas</h2><div class="ley"><span><b class="q sigue">Sigue</b> ya corre y rinde</span><span><b class="q vuelve">Vuelve</b> rindió y está apagado</span><span><b class="q nuevo">Nuevo</b> idea para grabar</span></div>
+<div class="g g2">
+<div class="g" style="align-content:start"><div class="ceja" style="margin:0">Campaña Pilates · $650.000</div><div class="pc"><b class="q sigue">Sigue</b><div class="t">Agenda tu clase · Reformer</div></div><div class="pc"><b class="q sigue">Sigue</b><div class="t">A cualquier edad</div></div><div class="pc conRef"><b class="q nuevo">Nuevo</b><div class="t">Tu primera clase en Reformer</div><div class="x"><b>Referente: On Shape Pilates</b></div><a class="rt" href="https://www.facebook.com/ads/library/?id=28567270496284045" target="_blank" rel="noopener" title="Abrir referente"><img src="cygnus-enero-media/pauta/ref-onshape.jpg" alt="Referente On Shape Pilates"></a></div></div>
+<div class="g" style="align-content:start"><div class="ceja" style="margin:0">Campaña clases generales · $650.000</div><div class="pc"><b class="q sigue">Sigue</b><div class="t">Wunda · beneficios</div></div><div class="pc conRef"><b class="q vuelve">Vuelve</b><div class="t">Semana de Prueba</div><div class="x"><b>Referente: Studio IN</b></div><a class="rt" href="https://www.facebook.com/ads/library/?id=1193897972902379" target="_blank" rel="noopener" title="Abrir referente"><img src="cygnus-enero-media/pauta/ref-studioin.jpg" alt="Referente Studio IN"></a></div><div class="pc conRef"><b class="q nuevo">Nuevo</b><div class="t">Clase y sauna el mismo día</div><div class="x"><b>Referente: Icons Marbella</b></div><a class="rt" href="https://www.instagram.com/reel/DfUmEvYx2Kx/" target="_blank" rel="noopener" title="Abrir referente"><img src="cygnus-enero-media/refs/DfUmEvYx2Kx.jpg" alt="Referente Icons Marbella"></a></div><div class="pc conRef"><b class="q nuevo">Nuevo</b><div class="t">Fuerza para empezar el año</div><div class="x"><b>Referente: Icons Marbella</b></div><a class="rt" href="https://www.instagram.com/reel/Df606fMoNIY/" target="_blank" rel="noopener" title="Abrir referente"><img src="cygnus-enero-media/refs/Df606fMoNIY.jpg" alt="Referente Icons Marbella"></a></div></div>
+</div></section>
+<section class="slide "><div class="ceja">El embudo</div><h2>Por dónde <b>se nos va la gente</b></h2>
+<div class="emb">
+<div class="tubo">
+<div class="et" style="width:100%"><b>Ven el anuncio</b></div>
+<div class="et" style="width:82%"><b>Escriben por WhatsApp</b><span>3.439 personas de julio a diciembre</span></div>
+<div class="et" style="width:64%"><b>Agendan la clase de prueba</b></div>
+<div class="et" style="width:48%"><b>Asisten</b></div>
+<div class="et fin" style="width:34%"><b>Compran un plan</b></div>
+<div class="et fin" style="width:24%"><b>Se quedan</b></div>
+</div>
+<div class="fugas">
+<div class="fuga"><div class="t">Escribieron y nunca compraron</div><div class="x">Salen entre "escriben" y "agendan". Es el grupo más grande.</div></div>
+<div class="fuga"><div class="t">Probaron y no compraron</div><div class="x">Salen después de la clase de prueba. Ya conocen la sede.</div></div>
+<div class="fuga"><div class="t">Se fueron</div><div class="x">Exalumnas que dejaron de renovar.</div></div>
+</div>
+</div>
+<p class="fuente">El único número medido hoy es cuántas escriben. Los demás pasos salen de la hoja semanal de Cygnus.</p></section>
+<section class="slide oscura"><div class="ceja">Por qué ir por ellas</div><h2>Ya nos conocen: <b>convencerlas cuesta menos</b></h2>
+<div class="gB g3">
+<div class="B"><div class="n">Más de 3.000</div><div class="t">Escribieron y nunca compraron</div><div class="x">Ya preguntaron precio y sede. Les falta una razón para decidirse: precio 2026 hasta el día del alza.</div></div>
+<div class="B"><div class="n">Las más cercanas</div><div class="t">Probaron y no compraron</div><div class="x">Ya vivieron la clase. Les falta el plan correcto: primer mes con débito automático.</div></div>
+<div class="B"><div class="n">Las que ya creyeron</div><div class="t">Se fueron</div><div class="x">Ya fueron alumnas. Les falta un motivo para volver: lo nuevo y la semana en que se retoma.</div></div>
+</div>
+<p class="fuente" style="color:var(--greige)">"Más de 3.000" es un estimado: 3.439 escribieron desde julio y se asume que compró cerca de 1 de cada 15. Se llega a ellas con las listas de teléfonos de Cygnus y con quienes interactuaron en Instagram.</p></section>
+<section class="slide greige"><div class="ceja">Qué anuncio va en cada campaña</div><h2>Exalumnas, perfil y Google</h2>
+<div class="g g3">
+<div class="g" style="align-content:start"><div class="ceja" style="margin:0">Traer de vuelta</div>
+<div class="pc conRef"><b class="q nuevo">Nuevo</b><div class="t">Precio 2026 hasta el día del alza</div><div class="x">Para quien escribió. <b>Referente: Alma Wellness</b></div><a class="rt" href="https://www.facebook.com/ads/library/?id=2068224603894856" target="_blank" rel="noopener" title="Abrir referente"><img src="cygnus-enero-media/pauta/ref-alma.jpg" alt="Referente Alma Wellness"></a></div>
+<div class="pc"><b class="q nuevo">Nuevo</b><div class="t">Tu plan después de la prueba</div><div class="x">Para quien probó. <i>Sin referente todavía</i></div></div>
+<div class="pc conRef"><b class="q nuevo">Nuevo</b><div class="t">Vuelve esta semana</div><div class="x">Para exalumnas. <b>Referente: Propilates</b></div><a class="rt" href="https://www.instagram.com/reel/Dg7gATkMS7M/" target="_blank" rel="noopener" title="Abrir referente"><img src="cygnus-enero-media/refs/Dg7gATkMS7M.jpg" alt="Referente Propilates"></a></div>
+</div>
+<div class="g" style="align-content:start"><div class="ceja" style="margin:0">Visitas al perfil</div>
+<div class="pc"><b class="q sigue">Sigue</b><div class="t">POV El Poblado</div></div>
+<div class="pc"><b class="q sigue">Sigue</b><div class="t">El Barre es para ti</div></div>
+<div class="pc conRef"><b class="q nuevo">Nuevo</b><div class="t">Una mañana en la Wellness House</div><div class="x"><b>Referente: Solidcore</b></div><a class="rt" href="https://www.instagram.com/reel/DKcf2gzhyok/" target="_blank" rel="noopener" title="Abrir referente"><img src="cygnus-enero-media/refs/DKcf2gzhyok.jpg" alt="Referente Solidcore"></a></div>
+</div>
+<div class="g" style="align-content:start"><div class="ceja" style="margin:0">Google</div>
+<div class="pc"><b class="q nuevo">Nuevo</b><div class="t">Pilates Reformer cerca de ti</div><div class="x">Anuncio de texto.</div></div>
+<div class="pc"><b class="q nuevo">Nuevo</b><div class="t">Clase de prueba</div><div class="x">Anuncio de texto.</div></div>
+<div class="pc"><b class="q nuevo">Nuevo</b><div class="t">Barre, Wunda y sauna</div><div class="x">Anuncio de texto.</div></div>
+</div>
+</div>
+<p class="fuente">Cada miniatura abre el referente. Los anuncios nuevos son ideas; los textos finales los defines tú.</p></section>
+<section class="slide "><div class="ceja">Referentes · anuncios reales activos hoy</div><h2>Lo que <b>anuncia la competencia</b></h2>
+<div class="g g4">
+<a class="rf" href="https://www.facebook.com/ads/library/?id=1087980326952146" target="_blank" rel="noopener"><img src="cygnus-enero-media/pauta/ref-gaia.jpg" alt="Anuncio de Gaia · El Poblado"><div><div class="k">Gaia · El Poblado</div><div class="t">Ven con tu amiga</div><div class="x">Cada una entra por $40.000.</div></div></a>
+<a class="rf" href="https://www.facebook.com/ads/library/?id=2068224603894856" target="_blank" rel="noopener"><img src="cygnus-enero-media/pauta/ref-alma.jpg" alt="Anuncio de Alma Wellness · Laureles"><div><div class="k">Alma Wellness · Laureles</div><div class="t">Prueba por $30.000</div><div class="x">El precio va en la primera línea.</div></div></a>
+<a class="rf" href="https://www.facebook.com/ads/library/?id=1193897972902379" target="_blank" rel="noopener"><img src="cygnus-enero-media/pauta/ref-studioin.jpg" alt="Anuncio de Studio IN"><div><div class="k">Studio IN</div><div class="t">Una semana para conocer</div><div class="x">Seis clases en siete días. Lleva cinco meses activo.</div></div></a>
+<a class="rf" href="https://www.facebook.com/ads/library/?id=2325866644892970" target="_blank" rel="noopener"><img src="cygnus-enero-media/pauta/ref-uno.jpg" alt="Anuncio de Uno Pilates · Bogotá"><div><div class="k">Uno Pilates · Bogotá</div><div class="t">Dos clases de prueba</div><div class="x">Dos por $60.000 en lugar de una.</div></div></a>
+</div>
+<p class="fuente">Biblioteca de anuncios de Meta, 14 de diciembre. Cada tarjeta abre el anuncio.</p></section>
+<section class="slide "><div class="ceja">Referentes · anuncios reales activos hoy</div><h2>Ideas para <b>nuestros anuncios nuevos</b></h2>
+<div class="g g4">
+<a class="rf" href="https://www.facebook.com/ads/library/?id=1084944497327853" target="_blank" rel="noopener"><img src="cygnus-enero-media/pauta/ref-hikari50.jpg" alt="Anuncio de Hikari Studio"><div><div class="k">Hikari Studio</div><div class="t">Para mayores de 50</div><div class="x">Habla de la vida diaria. Para: Una alumna te cuenta.</div></div></a>
+<a class="rf" href="https://www.facebook.com/ads/library/?id=28567270496284045" target="_blank" rel="noopener"><img src="cygnus-enero-media/pauta/ref-onshape.jpg" alt="Anuncio de On Shape Pilates"><div><div class="k">On Shape Pilates</div><div class="t">Cómo subirte al Reformer</div><div class="x">Enseña algo. Para: Tu primera clase.</div></div></a>
+<a class="rf" href="https://www.facebook.com/ads/library/?id=908617815278378" target="_blank" rel="noopener"><img src="cygnus-enero-media/pauta/ref-hikarifam.jpg" alt="Anuncio de Hikari Studio"><div><div class="k">Hikari Studio</div><div class="t">Empieza con famosas</div><div class="x">Un inicio que detiene a quien pasa.</div></div></a>
+<a class="rf" href="https://www.facebook.com/ads/library/?id=1653800876365084" target="_blank" rel="noopener"><img src="cygnus-enero-media/pauta/ref-pilatestudio.jpg" alt="Anuncio de Pilatestudio · Niquía"><div><div class="k">Pilatestudio · Niquía</div><div class="t">Cerca de tu casa</div><div class="x">Vende cercanía. Para: anuncios por barrio.</div></div></a>
+</div>
+<p class="fuente">Se toma la idea; el contenido y el texto son de Cygnus.</p></section>
+<section class="slide "><div class="ceja">El mes</div><h2>Más fuerte <b>a mitad de mes</b></h2>
+<div class="cal">
+<div><div class="f">Hasta el 3 ene</div><div class="q">Preparar</div><div class="x">Grabar y dejar todo listo en pausa.</div></div>
+<div><div class="f">4 – 10 ene</div><div class="q">Arrancar</div><div class="x">Prenden las campañas.</div></div>
+<div class="pico"><div class="f">11 – 24 ene</div><div class="q">Empujar</div><div class="x">Entra la reserva al mejor anuncio. Precios 2026 hasta el día del alza.</div></div>
+<div><div class="f">25 – 31 ene</div><div class="q">Cerrar</div><div class="x">Más plata a quienes ya escribieron.</div></div>
+</div>
+<p class="frase">Cada lunes se revisa: sale el anuncio caro y entra uno nuevo.</p></section>
+<section class="slide oscura"><div class="ceja">Qué se espera</div><h2>Que escriban <b>entre 1.000 y 1.200 personas</b> en el mes</h2>
+<div class="pasos">
+<div class="paso"><div class="num">$2.500 – $3.000</div><div class="t">por cada persona que escribe (hoy $3.676)</div></div>
+<div class="paso"><div class="num">500 – 600</div><div class="t">personas escribiendo por sede</div></div>
+<div class="paso"><div class="num">25 – 42</div><div class="t">planes por sede, si compran entre 5 y 7 de cada 100</div></div>
+</div>
+<p class="fuente" style="color:var(--greige)">Es un estimado. Se ajusta con las ventas reales de Cygnus. La pauta aporta una parte de los $50 millones; el resto viene de alumnas actuales y renovaciones.</p></section>
+<section class="slide greige"><div class="ceja">Para arrancar</div><h2>Lo que se necesita <b>de Cygnus</b></h2>
+<ul class="check">
+<li><span class="k">1</span><span><b>Subir el tope de gasto</b> de la cuenta de Meta.</span><span class="cuando">Esta semana</span></li>
+<li><span class="k">2</span><span><b>Grabar las piezas nuevas.</b></span><span class="cuando">Antes del 23 dic</span></li>
+<li><span class="k">3</span><span><b>Fecha y porcentaje del alza</b> de precios.</span><span class="cuando">Antes del 23 dic</span></li>
+<li><span class="k">4</span><span><b>Listas de exalumnas</b> y ventas por sede.</span><span class="cuando">Antes del 30 dic</span></li>
+<li><span class="k">5</span><span><b>Hoja semanal:</b> agendadas, asistencias y ventas.</span><span class="cuando">Desde el 4 ene</span></li>
+</ul></section>
+</div>
+<div class="nav">
+  <button class="btn" id="prev" aria-label="Anterior">←</button>
+  <span class="cuenta" id="cuenta">1 / 20</span>
+  <button class="btn" id="next" aria-label="Siguiente">→</button>
+</div>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;
+function ir(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>e.classList.toggle('on',k===i));document.getElementById('cuenta').textContent=(i+1)+' / '+s.length}
+document.getElementById('prev').onclick=()=>ir(i-1);document.getElementById('next').onclick=()=>ir(i+1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))ir(i+1);if(['ArrowLeft','PageUp'].includes(e.key))ir(i-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)ir(i+(d<0?1:-1));x0=null},{passive:true});
+</script>
+</body>
+</html>
