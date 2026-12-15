@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEPIZZA · Parrilla 01 · Diciembre y enero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cafe:#000000; --cafe2:#393738; --caramelo:#A85F12; --miel:#D3822A; --mantequilla:#F3EAC6;
+  --terracota:#A8501A; --bg:#FBF8E4; --paper:#FFFEF7; --ink:#1A1919; --muted:#5C5857; --dim:#8C8581; --line:#E4DDC0;
+  --p1:#D3822A; --p2:#393738; --p3:#8A4B12;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Montserrat',-apple-system,'Segoe UI',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;letter-spacing:-.02em;color:var(--ink)}
+em.f{font-family:'Bebas Neue',serif;font-style:italic;font-weight:400;color:var(--caramelo)}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--caramelo)}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;background:rgba(248,243,234,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Montserrat';font-weight:700}
+.brand img{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;object-fit:contain}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:99px}
+.top nav a:hover{background:var(--mantequilla);color:var(--cafe)}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero h1{font-size:clamp(36px,6vw,74px);line-height:1;font-weight:800;margin:14px 0 18px}
+.hero p.lead{font-size:clamp(16px,1.6vw,20px);color:var(--muted);max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-family:'Montserrat';font-size:34px;font-weight:800;color:var(--cafe);line-height:1}
+.stat span{font-size:13px;color:var(--muted)}
+
+section{padding:46px 0}
+section > .wrap > h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;margin:8px 0 10px}
+section > .wrap > p.sub{color:var(--muted);max-width:760px;margin-bottom:24px}
+
+/* pilares */
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pilar{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;border-top:5px solid var(--c)}
+.pilar h3{font-size:20px;margin-bottom:6px}
+.pilar p{font-size:14px;color:var(--muted)}
+.pilar .n{font-size:12px;font-weight:700;color:var(--c);margin-top:12px}
+
+/* calendario */
+.cal-block{margin-bottom:22px}
+.cal-block h3{font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);text-align:center;padding:4px 0}
+.day{min-height:78px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:7px;font-size:12px;position:relative}
+.day.empty{background:transparent;border:none}
+.day .d{font-weight:700;color:var(--dim)}
+.day.fest{background:#F3E7D6}
+.day .tag{font-size:10px;color:var(--terracota);font-weight:600}
+.day a.chip{display:block;margin-top:5px;font-size:11px;font-weight:600;color:#fff;background:var(--c);border-radius:8px;padding:4px 6px;text-decoration:none;line-height:1.25}
+.cal-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+.cal-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:middle}
+
+/* filtros */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{font:600 13px 'Montserrat';border:1px solid var(--line);background:var(--paper);color:var(--muted);padding:8px 14px;border-radius:99px;cursor:pointer}
+.filters button.on{background:var(--cafe);color:#fff;border-color:var(--cafe)}
+
+/* cards */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;margin-bottom:14px;overflow:hidden;border-left:6px solid var(--c)}
+.card summary{list-style:none;cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:92px 1fr auto;gap:16px;align-items:center}
+.card summary::-webkit-details-marker{display:none}
+.date{text-align:center;background:var(--bg);border-radius:14px;padding:8px 4px}
+.date b{display:block;font-family:'Montserrat';font-size:28px;font-weight:800;line-height:1;color:var(--cafe)}
+.date span{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.card h3{font-size:19px;line-height:1.25}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.pill{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.pill.p{background:var(--c);color:#fff;border-color:var(--c)}
+.pill.objp{background:var(--mantequilla);color:var(--cafe);border-color:var(--miel)}
+.objs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.obj{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.obj .num{font-family:'Bebas Neue',serif;font-style:italic;font-size:30px;color:var(--caramelo);line-height:1}
+.obj h3{font-size:17px;margin:6px 0 6px}
+.obj p{font-size:13px;color:var(--muted)}
+.obj .ps{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+.obj .ps.sec{margin-top:12px}
+.obj .med{font-size:12.5px;color:var(--caramelo);font-weight:600;margin-top:6px}
+.ochip{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 11px;margin-top:6px;font-size:14px;font-weight:600;line-height:1.3}
+.ochip small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.ochip:hover{background:var(--mantequilla)}
+@media(max-width:860px){.objs{grid-template-columns:1fr}}
+@media(max-width:520px){.objs{grid-template-columns:1fr}}
+.hl-row{display:flex;gap:18px;overflow-x:auto;padding:18px 18px 12px;background:#fff;border:1px solid var(--line);border-radius:18px;margin-top:10px}
+.hl{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:7px;width:84px}
+.hl-ring{width:78px;height:78px;border-radius:50%;padding:3px;border:1.5px solid var(--line)}
+.hl-c{width:100%;height:100%;border-radius:50%;background:var(--mantequilla);display:flex;align-items:center;justify-content:center}
+.hl span{font-size:12px;color:var(--ink);text-align:center;white-space:nowrap}
+.bench{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bc{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.bc img{width:100%;height:420px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
+.bc-b{padding:16px}
+.bc-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bc-h h3{font-size:18px}
+.bc-n{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.bc p{font-size:13.5px;margin-bottom:8px}
+.bc .take{background:var(--bg);border-radius:10px;padding:9px 11px;border-left:3px solid var(--caramelo)}
+.amalia-hoy{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+.amalia-hoy img{width:100%;border-radius:12px;border:1px solid var(--line)}
+@media(max-width:980px){.bench{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.bench{grid-template-columns:1fr}.amalia-hoy{grid-template-columns:1fr}}
+.refs-wide{padding:0 20px 22px}
+.refs-wide label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,320px));gap:14px}
+.ref{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.ref img,.ref video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.ref span{padding:8px 10px;font-size:12.5px;line-height:1.35}
+.ref b{display:block;font-size:13px;margin-bottom:2px}
+.ref span a{display:block;color:var(--caramelo);font-weight:600;margin-top:4px;text-decoration:none}
+.pill.warn{background:#FBEAD9;color:var(--terracota);border-color:#F0CFB1}
+.pill.oct{background:var(--cafe);color:var(--mantequilla);border-color:var(--cafe)}
+.chev{font-size:20px;color:var(--dim);transition:transform .2s}
+details[open] .chev{transform:rotate(180deg)}
+.body{padding:0 20px 22px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.field p,.field li{font-size:14px}
+.field ul{padding-left:18px}
+.copy{background:var(--bg);border:1px dashed var(--miel);border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:14px;position:relative}
+mark{background:#F6DFC6;color:var(--terracota);border-radius:4px;padding:0 3px}
+.cpbtn{position:absolute;top:8px;right:8px;font:600 11px 'Montserrat';background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer;color:var(--muted)}
+.portada{background:var(--cafe);color:var(--mantequilla);border-radius:14px;padding:16px;font-family:'Montserrat';font-weight:800;font-size:20px;line-height:1.15}
+.portada small{display:block;font-family:'Montserrat';font-weight:500;font-size:12px;color:var(--miel);margin-top:8px}
+.note{background:#FBEAD9;border-radius:12px;padding:10px 12px;font-size:13px;color:#7a4428;margin-top:8px}
+
+/* tablas */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
+.tbl th{background:var(--cafe);color:var(--mantequilla);text-align:left;font:700 11px 'Montserrat';letter-spacing:.1em;text-transform:uppercase;padding:12px 14px}
+.tbl td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl-wrap{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.box h3{font-size:18px;margin-bottom:8px}
+.box ul{padding-left:18px;font-size:14px}
+.box li{margin-bottom:6px}
+.callout{background:var(--cafe);color:var(--mantequilla);border-radius:20px;padding:24px 26px}
+.callout h3{color:#fff;font-size:20px;margin-bottom:8px}
+.callout p,.callout li{font-size:14.5px;color:var(--mantequilla)}
+.callout ol{padding-left:20px}
+.callout li{margin-bottom:6px}
+footer{padding:40px 0 60px;color:var(--dim);font-size:13px;text-align:center}
+
+@media(max-width:860px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .pilares,.grid2,.body{grid-template-columns:1fr}
+  .card summary{grid-template-columns:70px 1fr auto;gap:12px}
+  .day{min-height:64px;padding:5px}
+  .day a.chip{font-size:9.5px;padding:3px 4px}
+  .top nav{display:none}
+}
+@media(max-width:520px){
+  .cal{gap:3px}
+  .cal .dow{font-size:9px}
+  .day .tag{display:none}
+}
+.reflink{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--caramelo);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.35}
+.reflink b{display:block;font-size:13.5px}
+.reflink:hover{background:var(--mantequilla)}
+.reflinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pill.sug{background:#EFE6F7;color:#5B3F77;border-color:#D9C8EA}
+.alt{background:var(--paper);border:1px dashed var(--miel);border-radius:18px;padding:18px 20px;margin-top:18px}
+.alt h3{font-size:17px;margin-bottom:6px}
+.alt li{font-size:14px;margin-bottom:6px}
+.alt ul{padding-left:18px}
+
+.hero h1,section > .wrap > h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.01em}
+.hero h1{font-size:clamp(48px,8vw,96px)}
+section > .wrap > h2{font-size:clamp(34px,4.6vw,54px)}
+em.f{font-style:normal}
+.obj .num{font-style:normal}
+.brand img{width:64px;height:34px;object-fit:cover;background:#000;border-color:#000}
+.pill.sug{background:#FBEAD9;color:var(--terracota);border-color:#F0CFB1}
+section h3{font-family:'Montserrat',sans-serif}
+.bc img{height:auto;aspect-ratio:874/579}
+.amalia-hoy{grid-template-columns:220px 1fr}
+.tbl td.pr{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="brand"><img src="depizza-assets/logo-depizza.jpg" alt="DEPIZZA">DEPIZZA · Parrilla 01</div>
+  <nav>
+    <a href="#benchmark">Benchmark</a><a href="#resaltamos">Lo que resaltamos</a><a href="#comunicacion">Comunicación</a><a href="#estrategia">Estrategia</a><a href="#objetivos">Objetivos</a><a href="#piezas">Piezas</a><a href="#historias">Historias</a><a href="#carta">Carta</a><a href="#produccion">Producción</a><a href="#pendientes">Pendientes</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Parrilla de contenido 01 · Orgánico · Instagram · Borrador</div>
+  <h1>Hoy es <em class="f">de pizza</em></h1>
+  <p class="lead">Primera parrilla de DEPIZZA. Todo el contenido empuja una sola meta: pasar de 3 a 6 pedidos al día a 14. Cada pieza muestra la pizza, dice cómo pedirla y termina en WhatsApp. Diciembre arranca con tres piezas de temporada y enero trae cinco más, directas, para que Copacabana sepa quiénes somos, qué hacemos y qué ofrecemos.</p>
+  <div class="stats">
+    <div class="stat"><b>14</b><span>pedidos al día, la meta</span></div>
+    <div class="stat"><b>3</b><span>piezas en diciembre</span></div>
+    <div class="stat"><b>5</b><span>piezas en enero</span></div>
+    <div class="stat"><b>12</b><span>historias en el banco</span></div>
+  </div>
+</div></header>
+
+<section id="benchmark"><div class="wrap">
+  <div class="kicker">Paso 1 · Benchmark</div>
+  <h2>Qué están haciendo las pizzerías de Copacabana y las marcas que admiramos</h2>
+  <p class="sub">Revisamos las tres pizzerías que compiten con DEPIZZA en Copacabana, los dos negocios que DEPIZZA tiene como ideal y una marca con la comunicación de amigos que queremos lograr. Miramos cómo se presentan, qué publican y qué le sirve a DEPIZZA.</p>
+
+  <h3 style="margin:8px 0 12px">La competencia en Copacabana</h3>
+  <div class="bench">
+    <article class="bc"><img src="depizza-bench/lapizzeria.jpg" alt="Perfil de Instagram de La Pizzería Copacabana" loading="lazy"><div class="bc-b">
+      <div class="bc-h"><h3>La Pizzería Copacabana</h3><span class="pill">A media cuadra del parque</span></div>
+      <div class="bc-n"><b>8.073</b> seguidores · <b>118</b> publicaciones</div>
+      <p><b>Qué hacen:</b> carta amplia (pizza, panini, pastas, gratinados). Muestran celebraciones en el local, al equipo con nombre propio, la decoración de Navidad y su plato de la ruta gastronómica del municipio con el precio en el texto.</p>
+      <p class="take"><b>Para DEPIZZA:</b> las personas del equipo con nombre generan cercanía, y el precio a la vista ayuda a decidir.</p></div></article>
+    <article class="bc"><img src="depizza-bench/redhouse.jpg" alt="Perfil de Instagram de Red House" loading="lazy"><div class="bc-b">
+      <div class="bc-h"><h3>Red House · Pizza Club</h3><span class="pill">Parque · 3 sedes</span></div>
+      <div class="bc-n"><b>20 mil</b> seguidores · <b>391</b> publicaciones</div>
+      <p><b>Qué hacen:</b> pizzas de autor y concursos como bandera. Identidad gráfica fuerte en rojo y negro, y reels del plan: «una vuelta por el parque y después una buena pizza».</p>
+      <p class="take"><b>Para DEPIZZA:</b> ellos ya ocupan el lugar de la pizza de autor. El de DEPIZZA es otro: rica, rápida y a buen precio. De ellos sirve la idea de vender el plan completo.</p></div></article>
+    <article class="bc"><img src="depizza-bench/sabori.jpg" alt="Perfil de Instagram de Saboripizza" loading="lazy"><div class="bc-b">
+      <div class="bc-h"><h3>Saboripizza</h3><span class="pill">Copacabana y Niquía</span></div>
+      <div class="bc-n"><b>73,5 mil</b> seguidores · <b>287</b> publicaciones</div>
+      <p><b>Qué hacen:</b> restaurante para salir: borde relleno, parrilla y cocteles, cenas y cumpleaños. Venden el ambiente y la experiencia, con creadores de contenido y humor de situación («Vamos a comer algo»).</p>
+      <p class="take"><b>Para DEPIZZA:</b> Sabori es la salida especial. DEPIZZA puede ser la de cualquier día: la que resuelve la comida de hoy en el local o en la casa.</p></div></article>
+  </div>
+
+  <h3 style="margin:26px 0 12px">Los negocios que DEPIZZA tiene como ideal</h3>
+  <div class="bench">
+    <article class="bc"><img src="depizza-bench/tierraquerida.jpg" alt="Perfil de Instagram de Tierra Querida" loading="lazy"><div class="bc-b">
+      <div class="bc-h"><h3>Tierra Querida</h3><span class="pill">Ideal en calidad y precio</span></div>
+      <div class="bc-n"><b>398 mil</b> seguidores · <b>571</b> publicaciones</div>
+      <p><b>Qué hacen:</b> hablan como un amigo («No es por presumir…»), le dicen «Queridos» a su gente, tienen un personaje propio y publican promos con el precio grande y el horario claro, como la promo navideña de lunes a jueves en la tarde.</p>
+      <p class="take"><b>Para DEPIZZA:</b> el modelo completo: buena comida a precio justo, promo de días flojos con precio en pantalla y una comunidad con nombre.</p></div></article>
+    <article class="bc"><img src="depizza-bench/homeburgers.jpg" alt="Perfil de Instagram de Home Burgers" loading="lazy"><div class="bc-b">
+      <div class="bc-h"><h3>Home Burgers</h3><span class="pill">Ideal en imagen</span></div>
+      <div class="bc-n"><b>106 mil</b> seguidores · <b>1.989</b> publicaciones</div>
+      <p><b>Qué hacen:</b> estética sobria y constante: negro, mucho aire y el producto como único protagonista. Carta corta, el WhatsApp de pedidos en la biografía y productos de temporada que vuelven cada año.</p>
+      <p class="take"><b>Para DEPIZZA:</b> la misma disciplina visual del manual de identidad: negro, marfil, producto en primer plano y pocas palabras.</p></div></article>
+    <article class="bc"><img src="depizza-bench/mattelsa.jpg" alt="Perfil de Instagram de Mattelsa" loading="lazy"><div class="bc-b">
+      <div class="bc-h"><h3>Mattelsa</h3><span class="pill">Comunicación de amigos</span></div>
+      <div class="bc-n"><b>2,4 M</b> seguidores · <b>4.183</b> publicaciones</div>
+      <p><b>Qué hacen:</b> le hablan a su gente de tú a tú, en primera persona y con frases cortas. Publican memes, dibujos y textos sueltos, y cuentan las decisiones de la empresa como se las contaría un amigo.</p>
+      <p class="take"><b>Para DEPIZZA:</b> frases cortas, humor de la vida diaria y contar lo que pasa en el negocio sin tono de anuncio.</p></div></article>
+  </div>
+
+  <div class="grid2" style="margin-top:22px">
+    <div class="box amalia-hoy">
+      <img src="depizza-bench/depizza.jpg" alt="Perfil de Instagram de DEPIZZA" loading="lazy">
+      <div><h3>DEPIZZA hoy</h3><div class="bc-n"><b>998</b> seguidores · <b>8</b> publicaciones</div>
+      <ul style="margin-top:8px">
+        <li>La última publicación es del 12 de octubre: dos meses en silencio.</li>
+        <li>La identidad ya se ve cuidada y el WhatsApp está en la biografía.</li>
+        <li>Tiene las destacadas básicas: Nosotros, Domicilios, Menú y Clientes.</li>
+        <li>Los textos publicados tutean; el manual pide hablar de usted.</li>
+      </ul></div>
+    </div>
+    <div class="callout"><h3>Lo que nos llevamos para DEPIZZA</h3>
+      <ol>
+        <li><b>Hay un lugar libre:</b> las tres pizzerías venden la salida al restaurante. Ninguna habla de rapidez, precio justo y domicilio.</li>
+        <li><b>Constancia:</b> todas publican cada semana. Lo primero es volver a aparecer.</li>
+        <li><b>Precio a la vista</b> en promos y combos, como Tierra Querida.</li>
+        <li><b>Gente real sin protagonismo:</b> las manos que hacen la pizza, la entrega y los clientes, sin que nadie tenga que hablar a cámara.</li>
+        <li><b>Una sola estética,</b> sobria y repetida, como Home Burgers.</li>
+      </ol></div>
+  </div>
+  <p style="font-size:12px;color:var(--dim);margin-top:12px">Datos públicos de Instagram al 15 de diciembre de 2026. Para la comunicación de amigos quedan por revisar otras marcas que propongamos juntos.</p>
+</div></section>
+
+<section id="resaltamos"><div class="wrap">
+  <div class="kicker">Paso 2 · Lo que resaltamos</div>
+  <h2>Lo que DEPIZZA tiene para mostrar</h2>
+  <p class="sub">Lo que salió de la sesión con la marca. Cada pieza de contenido resalta al menos una de estas ocho cosas.</p>
+  <div class="pilares" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+    <div class="pilar" style="--c:var(--p3)"><h3>El lugar</h3><p>Grande, espacioso, acogedor y lindo. Un sitio para sentarse a gusto en Copacabana.</p></div>
+    <div class="pilar" style="--c:var(--p1)"><h3>El sabor</h3><p>Es lo que más elogian los clientes y el orgullo de la marca.</p></div>
+    <div class="pilar" style="--c:var(--p1)"><h3>Queso e ingredientes hasta el borde</h3><p>El último bocado trae lo mismo que el primero.</p></div>
+    <div class="pilar" style="--c:var(--p1)"><h3>Salsa propia y masa crocante</h3><p>Salsa de tomate hecha en casa sobre masa delgada.</p></div>
+    <div class="pilar" style="--c:var(--p2)"><h3>Rapidez</h3><p>Unos 10 minutos en el local y unos 30 a domicilio en Copacabana.</p></div>
+    <div class="pilar" style="--c:var(--p2)"><h3>Precio justo</h3><p>Dos personas comen por menos de $50.000. Una pizza personal desde $18.000.</p></div>
+    <div class="pilar" style="--c:var(--p2)"><h3>La Especial</h3><p>Es el sabor propio de la casa y el que más piden. Los demás son los clásicos: el contenido se enfoca en la Especial, el antojo y el servicio, sin recorrer la carta.</p></div>
+    <div class="pilar" style="--c:var(--p3)"><h3>Cercanía</h3><p>Un pana más. «Entre sin pena».</p></div>
+  </div>
+</div></section>
+
+<section id="comunicacion"><div class="wrap">
+  <div class="kicker">Paso 3 · Comunicación</div>
+  <h2>Cómo queremos que suene DEPIZZA</h2>
+  <p class="sub">Como un pana que le recomienda dónde comer rico y a buen precio. Cercano, paisa, alegre y respetuoso.</p>
+  <div class="grid2">
+    <div class="box"><h3>Lo que transmitimos</h3>
+      <ul>
+        <li><b>Calidad accesible:</b> una pizza buena de verdad a un precio que se puede pagar cualquier día.</li>
+        <li><b>Plan fácil:</b> pedir o venir toma poco tiempo y poca plata.</li>
+        <li><b>Confianza:</b> gente real que hace y entrega la pizza.</li>
+      </ul></div>
+    <div class="box"><h3>Cómo lo decimos</h3>
+      <ul>
+        <li>Frases cortas, de conversación, con humor natural.</li>
+        <li>Palabras de comida rápida y de antojo: rica, bien cargada, lista en minutos. Se dejan por fuera «artesanal», «de autor» y «gourmet».</li>
+        <li>El juego con el nombre: «Hoy es de pizza», «Plan de pizza», «Domingo de pizza».</li>
+        <li>El manual pide tratar de usted, con tuteo según el caso. <mark>[Definir con DEPIZZA: usted o tú en redes]</mark></li>
+        <li>Siempre con el precio y el WhatsApp a la vista.</li>
+      </ul></div>
+    <div class="box"><h3>Frases que ya son de la marca</h3>
+      <ul>
+        <li>«Usted pone la casa, nosotros la pizza».</li>
+        <li>«¿Qué tal una pizza hoy?»</li>
+        <li>«¿Qué tal un parche DEPIZZA hoy?»</li>
+        <li>«Entre sin pena».</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section id="estrategia"><div class="wrap">
+  <div class="kicker">Paso 4 · Primera base de estrategia</div>
+  <h2>El rumbo: de 3 a 14 pedidos al día</h2>
+  <p class="sub">Una primera base para tener hacia dónde ir: construir presencia de marca en Copacabana, generar confianza y seguridad, y con eso llegar a los pedidos. Se ajusta cada mes con los resultados.</p>
+  <div class="stats" style="margin-top:0;margin-bottom:22px">
+    <div class="stat"><b>3 a 6</b><span>pedidos al día hoy, entre local y domicilio</span></div>
+    <div class="stat"><b>14</b><span>pedidos al día para el punto de equilibrio</span></div>
+    <div class="stat"><b>$50.000</b><span>ticket promedio</span></div>
+    <div class="stat"><b>20</b><span>pizzas por noche con dos personas en servicio</span></div>
+  </div>
+  <div class="grid2">
+    <div class="box" style="grid-column:1/-1"><h3>Lo que tiene que quedar claro en todo lo que publiquemos</h3>
+      <ul>
+        <li><b>Quiénes somos:</b> DEPIZZA, un lugar grande, acogedor y lindo en Copacabana, [a media cuadra del parque principal].</li>
+        <li><b>Qué hacemos:</b> pizza rica, rápida y a buen precio. Siete sabores, tres tamaños.</li>
+        <li><b>Qué ofrecemos:</b> lista en 10 minutos en el local, domicilio propio en unos 30 minutos y un plan con el que comen dos por menos de $50.000.</li>
+        <li>Se cuenta dentro del contenido, como lo diría un amigo, sin saludar ni presentarse. Se dice de frente y se repite. Es una marca que todavía no conoce casi nadie, así que cada pieza debe poder entenderla alguien que la ve por primera vez.</li>
+      </ul></div>
+    <div class="box"><h3>A quién le hablamos</h3>
+      <ul>
+        <li>Familias con hijos y parejas de Copacabana, de 30 a 50 años.</li>
+        <li>Llegan cansados del trabajo y quieren algo rápido; el fin de semana se dan un gusto que cuide el bolsillo.</li>
+        <li>Usan Instagram y WhatsApp.</li>
+        <li>Su duda principal: que la pizza llegue caliente.</li>
+      </ul></div>
+    <div class="box"><h3>El lugar que ocupa DEPIZZA</h3>
+      <ul>
+        <li><b>La idea que DEPIZZA quiere dejar:</b> en Copacabana hay un lugar grande, acogedor, espacioso y lindo, con pizza de calidad, rápida y a muy buen precio.</li>
+        <li>Comida rápida bien hecha, sin pretensiones de gourmet.</li>
+        <li>Para cualquier día, en el local o en la casa.</li>
+        <li>Con el camino de Tierra Querida en calidad y precio, y el de Home Burgers en imagen.</li>
+      </ul></div>
+    <div class="box" style="grid-column:1/-1"><h3>El orden: primero presencia, después confianza</h3>
+      <ul>
+        <li><b>1. Presencia de marca:</b> que Copacabana vea a DEPIZZA seguido y sepa quiénes somos, qué hacemos y dónde estamos. Publicar con constancia, historias a diario y la misma imagen siempre.</li>
+        <li><b>2. Confianza y seguridad:</b> que la gente sienta que puede pedir tranquila. El local, el proceso, las manos que hacen la pizza, el domicilio que llega caliente, los precios claros y lo que dicen los clientes.</li>
+        <li><b>3. Pedidos:</b> con la marca conocida y la confianza ganada, el paso a WhatsApp es natural. Ahí entran las promociones y los días flojos.</li>
+      </ul></div>
+    <div class="box"><h3>Tres frentes</h3>
+      <ul>
+        <li><b>Que Copacabana sepa que existe:</b> hoy los clientes llegan porque pasan por el frente. Videos que den ganas de ir y que digan dónde queda.</li>
+        <li><b>Que pedir a domicilio sea fácil:</b> un mensaje por WhatsApp, unos 30 minutos y llega caliente.</li>
+        <li><b>Que haya una razón para pedir de lunes a jueves:</b> una promoción fija para los días flojos.</li>
+      </ul></div>
+    <div class="box"><h3>Por etapas</h3>
+      <ul>
+        <li><b>Diciembre:</b> volver a aparecer con tres publicaciones.</li>
+        <li><b>Enero:</b> cinco piezas directas que presentan la marca (quiénes somos, qué hacemos, qué ofrecemos) y el banco de historias a diario.</li>
+        <li><b>Con pauta:</b> un video de alcance en la zona de domicilio y luego anuncios a WhatsApp para quienes lo vieron. <mark>[Inversión por definir]</mark></li>
+      </ul></div>
+    <div class="box"><h3>Cómo sabemos que va bien</h3>
+      <ul>
+        <li>Pedidos al día, separados en local y domicilio.</li>
+        <li>Mensajes nuevos de WhatsApp por semana.</li>
+        <li>Pedidos de lunes a jueves.</li>
+        <li>Personas de Copacabana alcanzadas y seguidores nuevos.</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section id="pilares"><div class="wrap">
+  <div class="kicker">La línea de contenido</div>
+  <h2>Primero, que nos conozcan</h2>
+  <p class="sub">A DEPIZZA todavía no la conoce casi nadie en Copacabana. Por eso el contenido es directo: cada pieza responde una de estas preguntas.</p>
+  <div class="pilares" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
+    <div class="pilar" style="--c:var(--p2)"><h3>01 · Quiénes somos</h3><p>Un lugar grande, acogedor y lindo en Copacabana, con nombre y dirección.</p><div class="n">2 piezas</div></div>
+    <div class="pilar" style="--c:var(--p1)"><h3>02 · Qué hacemos</h3><p>Pizza que provoca, de comida rápida bien hecha. La Especial al frente.</p><div class="n">1 pieza</div></div>
+    <div class="pilar" style="--c:var(--p3)"><h3>03 · Qué ofrecemos</h3><p>Domicilio en unos 30 minutos, lista en 10 en el local y un precio que rinde.</p><div class="n">2 piezas</div></div>
+    <div class="pilar" style="--c:#6B6460"><h3>04 · Por qué DEPIZZA</h3><p>Lo que la hace distinta, mostrado en una sola prueba: queso hasta el borde.</p><div class="n">1 pieza</div></div>
+    <div class="pilar" style="--c:#B23A1E"><h3>05 · Temporada</h3><p>El combo navideño y el servicio del 25 de diciembre y el 1 de enero.</p><div class="n">2 piezas</div></div>
+  </div>
+</div></section>
+
+<section id="objetivos"><div class="wrap">
+  <div class="kicker">La parrilla por objetivos</div>
+  <h2>Qué busca cada pieza</h2>
+  <p class="sub">Cada pieza tiene un objetivo principal. Toca una pieza para ver el detalle.</p>
+  <div class="objs" id="objs"></div>
+</div></section>
+
+<section id="piezas"><div class="wrap">
+  <div class="kicker">Pieza por pieza</div>
+  <h2>Las piezas</h2>
+  <p class="sub">Toca cada pieza para abrirla. Lo que está <mark>[entre corchetes]</mark> se confirma con DEPIZZA. Todas están marcadas <span class="pill sug">Propuesta · sin referencia</span> hasta que llegue la referencia de cada una.</p>
+  <div class="filters" id="filters"></div>
+  <div id="cards"></div>
+  <div class="alt">
+    <h3>Para después, cuando la marca ya sea conocida</h3>
+    <ul>
+      <li><b>«¿Qué vamos a comer hoy?»</b> Humor del día a día: llegar cansado y resolver con pizza.</li>
+      <li><b>El primer bocado.</b> Reacciones de clientes un sábado con el local lleno.</li>
+      <li><b>Plan de pizza: hoy hay partido.</b> Amigos viendo fútbol en casa y las cajas llegando.</li>
+      <li><b>El dado DEPIZZA.</b> Promoción de lunes a jueves; necesita aprobación y premios.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="historias"><div class="wrap">
+  <div class="kicker">Historias</div>
+  <h2>Banco de 12 historias para publicar a diario</h2>
+  <p class="sub">Una historia al día, enfocada en domicilios y con las frases que queremos que la gente asocie con DEPIZZA. Se diseñan una vez y se repiten cada semana. Todas llevan el enlace de WhatsApp para pedir.</p>
+
+  <h3 style="margin:8px 0 12px">Una frase para cada día de la semana</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Día</th><th>Frase en pantalla</th><th>Lo que se ve</th></tr>
+    <tr><td><b>Lunes</b></td><td>«Qué pereza cocinar hoy, ¿cierto? Pidamos pizza.»</td><td>La caja abriéndose sobre la mesa de la casa</td></tr>
+    <tr><td><b>Martes</b></td><td>«¿Y entonces? ¿Qué vamos a comer hoy?»</td><td>Una porción levantándose con el queso</td></tr>
+    <tr><td><b>Miércoles</b></td><td>«Ey, ¿una pizza o qué?»</td><td>La pizza saliendo del horno</td></tr>
+    <tr><td><b>Jueves</b></td><td>«Ya casi es viernes. Eso se celebra con pizza.»</td><td>El domiciliario saliendo con el pedido</td></tr>
+    <tr><td><b>Viernes</b></td><td>«Hey, ¿qué hay pa' hacer? Hoy es viernes de DEPIZZA.»</td><td>El local con gente o amigos con las cajas</td></tr>
+    <tr><td><b>Sábado</b></td><td>«¿Parche hoy? Nosotros ponemos la pizza.»</td><td>Una mesa compartiendo, en el local o en casa</td></tr>
+    <tr><td><b>Domingo</b></td><td>«Domingo es pa' descansar. La pizza se la llevamos.»</td><td>La familia alrededor de la pizza familiar</td></tr>
+  </table></div>
+
+  <h3 style="margin:26px 0 12px">Cinco historias de domicilio para alternar</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Historia</th><th>Frase en pantalla</th><th>Para qué</th></tr>
+    <tr><td><b>Cómo pedir</b></td><td>«¿Con hambre y sin ganas de salir? Escríbanos.» Elige sabor y tamaño, y listo.</td><td>Que pedir se vea fácil</td></tr>
+    <tr><td><b>Tiempo y zona</b></td><td>«Escríbanos y en media hora le estamos tocando la puerta.» En todo Copacabana.</td><td>Responder si llega rápido y caliente</td></tr>
+    <tr><td><b>Carta y precios</b></td><td>«¿Cuál se le antoja hoy?» Las 7 pizzas con precio.</td><td>Que tengan la carta a la mano</td></tr>
+    <tr><td><b>¿Para cuántos?</b></td><td>«¿Cuántos son? Hay pa' todos.» Personal, dúo y familiar con su precio.</td><td>Ayudar a decidir el pedido</td></tr>
+    <tr><td><b>Pedido en camino</b></td><td>«Esta ya va pa' su casa. ¿Y la suya?»</td><td>Mostrar que sí se están pidiendo domicilios</td></tr>
+  </table></div>
+  <p style="font-size:13px;color:var(--muted);margin-top:12px">Cómo usarlas: cada día sale la frase del día entre las 5 y las 6 de la tarde, que es cuando la gente decide qué comer. Las de domicilio se alternan al mediodía, dos o tres veces por semana. Cuando haya promo vigente, reemplaza la de ese día.</p>
+</div></section>
+
+<section id="carta"><div class="wrap">
+  <div class="kicker">Carta vigente</div>
+  <h2>Pizzas y precios</h2>
+  <p class="sub">Tomada de la carta temporal. Es la base para los precios que aparezcan en las piezas.</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Pizza</th><th>Ingredientes</th><th>Personal</th><th>Dúo · 6 porciones</th><th>Familiar · 8 porciones</th></tr>
+    <tr><td><b>Especial</b></td><td>Mozzarella, carne de res desmechada, cebolla y albahaca</td><td class="pr">$23.000</td><td class="pr">$45.000</td><td class="pr">$62.000</td></tr>
+    <tr><td><b>Pollo con champiñones</b></td><td>Mozzarella, pechuga de pollo desmechada y champiñones</td><td class="pr">$22.000</td><td class="pr">$43.000</td><td class="pr">$59.000</td></tr>
+    <tr><td><b>Hawaiana</b></td><td>Mozzarella, jamón y piña</td><td class="pr">$21.000</td><td class="pr">$40.000</td><td class="pr">$55.000</td></tr>
+    <tr><td><b>Ranchera</b></td><td>Mozzarella, tocineta y maíz tierno</td><td class="pr">$21.000</td><td class="pr">$40.000</td><td class="pr">$55.000</td></tr>
+    <tr><td><b>Pepperoni</b></td><td>Mozzarella y pepperoni</td><td class="pr">$21.000</td><td class="pr">$40.000</td><td class="pr">$55.000</td></tr>
+    <tr><td><b>Vegetales</b></td><td>Mozzarella, tomate, cebolla y champiñones</td><td class="pr">$21.000</td><td class="pr">$40.000</td><td class="pr">$55.000</td></tr>
+    <tr><td><b>Margarita</b></td><td>Mozzarella, tomate y albahaca</td><td class="pr">$18.000</td><td class="pr">$35.000</td><td class="pr">$48.000</td></tr>
+  </table></div>
+</div></section>
+
+<section id="produccion"><div class="wrap">
+  <div class="kicker">Producción</div>
+  <h2>Lo que hay que grabar</h2>
+  <p class="sub">Tres momentos: la cocina, un sábado con el local lleno y una casa para las escenas de domicilio.</p>
+  <div class="grid2">
+    <div class="box"><h3>En la cocina de DEPIZZA</h3>
+      <ul>
+        <li>La Especial saliendo del horno, el corte y la porción levantándose (02)</li>
+        <li>Fotos de las 7 pizzas para el carrusel y las historias (05)</li>
+        <li>El pedido completo: del mensaje de WhatsApp a la caja y a la moto (03)</li>
+        <li>Una porción comida de principio a fin, con el borde lleno de queso (04)</li>
+        <li>Combo navideño: la tradicional y la dulce (D2)</li>
+      </ul></div>
+    <div class="box"><h3>En el local</h3>
+      <ul>
+        <li>El recorrido del parque al local y la fachada con el letrero (01)</li>
+        <li>La fachada y la calle, para que se reconozca el sitio (01, 05 y D3)</li>
+        <li>El local por dentro: paneos del espacio, las mesas, la luz y gente compartiendo (01 y D3)</li>
+        <li>Video de los 50 mil: entrada, la pizza en la mesa y la cuenta (D3 y 04)</li>
+      </ul></div>
+    <div class="box"><h3>En una casa</h3>
+      <ul>
+        <li>La entrega en la puerta y la caja abriéndose con vapor (03)</li>
+        <li>Ambiente de Navidad para el combo, si se graba la opción A (D2)</li>
+      </ul></div>
+  </div></section>
+
+<section id="pendientes"><div class="wrap">
+  <div class="callout">
+    <h3>Lo que necesitamos para cerrar la parrilla</h3>
+    <ol>
+      <li><b>Referencias:</b> un video o imagen de referencia para cada pieza.</li>
+      <li><b>Combo navideño:</b> qué pizza tradicional entra, de qué es la dulce, tamaño y precio.</li>
+      <li><b>Menos de $50.000:</b> qué pizza y bebidas se muestran en el video.</li>
+      <li><b>Trato:</b> usted o tú en redes.</li>
+      <li><b>Horarios:</b> el de siempre y el del 24, 25 y 31 de diciembre y 1 de enero.</li>
+      <li><b>Domicilio:</b> cobertura exacta y valor del envío.</li>
+      <li><b>Ubicación:</b> cómo se le indica a la gente dónde queda (a media cuadra o a una cuadra del parque).</li>
+      <li><b>Grabación:</b> fecha y hora. Los videos se arman con producto, manos y voz en off, así nadie del equipo tiene que hablar a cámara.</li>
+      <li><b>Pauta:</b> inversión mensual para la campaña de reconocimiento.</li>
+      <li><b>Aprobación:</b> quién da el visto bueno final a cada pieza.</li>
+    </ol>
+  </div>
+</div></section>
+
+<footer>Parrilla 01 · DEPIZZA Copacabana · Preparada por Hounter Leads · Diciembre 2026</footer>
+
+<script>
+
+const PILAR = {
+  1:{n:"Quiénes somos", c:"var(--p2)"},
+  2:{n:"Qué hacemos", c:"var(--p1)"},
+  3:{n:"Qué ofrecemos", c:"var(--p3)"},
+  4:{n:"Por qué DEPIZZA", c:"#6B6460"},
+  5:{n:"Temporada", c:"#B23A1E"}
+};
+const OBJ = {
+  1:{n:"Que Copacabana sepa quiénes somos"},
+  2:{n:"Que sepan qué hacemos"},
+  3:{n:"Que sepan qué ofrecemos"},
+  4:{n:"Que tengan una razón para elegirnos"},
+  5:{n:"Aprovechar la temporada"}
+};
+const OBJ_WHY = {
+  1:"Hoy a DEPIZZA no la conoce casi nadie en Copacabana. Lo primero es presentarse: el nombre, la cara y dónde queda.",
+  2:"Pizza rica, de comida rápida bien hecha. Siete sabores, tres tamaños y precios a la vista.",
+  3:"Domicilio propio en unos 30 minutos, lista en 10 en el local y un precio con el que comen dos por menos de $50.000.",
+  4:"El sabor es lo que más elogian los clientes: queso hasta el borde, salsa hecha en casa y masa crocante.",
+  5:"Diciembre tiene fechas clave: el combo navideño y el servicio del 25 de diciembre y el 1 de enero."
+};
+const WA = "WhatsApp";
+const PIEZAS = [
+  {id:"D1", mes:"Dic", dnum:"D1", obj:5, obj2:3, pilar:5, sug:true, formato:"Post 1:1 + historia", redes:"IG",
+   objetivo:"Que la gente sepa que DEPIZZA trabaja el 25 de diciembre y el 1 de enero, cuando casi todo está cerrado.",
+   titulo:"El 25 y el 1, cuente con nosotros",
+   concepto:"Aviso de servicio con calidez: esos dos días DEPIZZA acompaña a sus clientes para que descansen de la cocina.",
+   glabel:"Textos de la pieza",
+   guion:"Titular: «El 25 y el 1, cuente con nosotros».\n\nSubtítulo: «Trabajamos el 25 de diciembre y el 1 de enero para que usted descanse de la cocina».\n\nFranja inferior: [horario de cada día] y el WhatsApp.\n\nVersión en historia para repetir el 24 y el 31 en la tarde, y el 25 y el 1 al mediodía.",
+   copy:"El 25 y el 1, cuente con nosotros. 🍕\nMientras todo descansa, en DEPIZZA seguimos con el horno prendido para usted.\nTrabajamos el 25 de diciembre y el 1 de enero.\nPedidos por WhatsApp, domicilio en todo Copacabana.",
+   cta:"Pida por WhatsApp",
+   portada:"El 25 y el 1,\ncuente con nosotros", portadaNota:"Fondo negro, texto marfil y una pizza saliendo del horno",
+   ref:"Pieza gráfica sobre negro con titular en Bebas Neue y foto de producto.",
+   prod:"Diseño. Sirve una foto de la pizza en el horno.",
+   pend:"Horario del 24, 25 y 31 de diciembre y 1 de enero."},
+  {id:"D2", mes:"Dic", dnum:"D2", obj:5, obj2:2, pilar:5, formato:"Reel o carrusel 1:1 · dos opciones", redes:"IG",
+   objetivo:"Vender el combo de Navidad como el plan de diciembre: la comida y el postre en un solo pedido.",
+   titulo:"Ya tenemos combo navideño",
+   concepto:"El combo trae una pizza tradicional y una pizza dulce que funciona de postre. Van dos opciones para que DEPIZZA elija: A, tomas antojadoras con texto en pantalla (Slice Pizza); B, anuncio con humor, «los rumores son ciertos…» (Santinelli's).",
+   glabel:"Opción A y opción B",
+   guion:"OPCIÓN A · Video con texto en pantalla\n\n«el mejor plan de diciembre:»\n(Una mano levanta una porción y el queso se estira. De fondo, una película de Navidad o luces.)\n\n«una pizza tradicional»\n(La pizza completa en la caja, recién salida.)\n\n«y de postre, una pizza dulce»\n(Primer plano de la dulce: [el topping] bien visible.)\n\n«combo navideño DEPIZZA · [precio]»\n(Las dos cajas juntas sobre la mesa.)\n\n«pídalo por WhatsApp»\n(Cierre con logo.)\n\n\nOPCIÓN B · «Los rumores son ciertos…»\n\n1 · «Los rumores son ciertos…»\n(Una imagen de rueda de prensa con humor, hecha por DEPIZZA: [la caja de pizza frente a los micrófonos].)\n\n2 · «Ya tenemos combo navideñoooo»\n(Las dos pizzas juntas.)\n\n3 · «Una pizza tradicional y una pizza dulce de postre · [precio]»\n\n4 · «Pídalo por WhatsApp»",
+   copy:"El mejor plan de diciembre: pizza, postre y una buena película. 🎄🍕\nCombo navideño: una pizza tradicional y una pizza dulce de postre.\nPídalo por WhatsApp y se lo llevamos a la casa.",
+   cta:"Pídalo por WhatsApp",
+   portada:"El mejor plan\nde diciembre", portadaNota:"La porción levantándose con el queso estirado",
+   ref:"Tomas cerradas y antojadoras, el queso estirándose, ambiente de Navidad en casa. Texto pequeño, en minúscula y centrado. Sin voz. 10–15 s.",
+   refs:[{img:"depizza-refs/combo-slicepizza.jpg",url:"https://www.instagram.com/p/DglTZY6BP_4/",t:"Referencia A",d:"Slice Pizza · «el mejor plan de diciembre:» con texto en pantalla"},{img:"depizza-refs/combo-santinellis.jpg",url:"https://www.instagram.com/p/DfnZorbmM4E/",t:"Referencia B",d:"Santinelli's · «Los rumores son ciertos…», anuncio con humor",ar:"480/575"}],
+   prod:"En la cocina de DEPIZZA o en una casa, con las dos pizzas del combo recién hechas y algo de ambiente navideño.",
+   pend:"DEPIZZA elige la opción A o la B. Qué pizza tradicional entra, de qué es la dulce, tamaño y precio."},
+  {id:"D3", mes:"Dic", dnum:"D3", obj:3, obj2:1, pilar:3, sug:true, formato:"Reel · reconocimiento", redes:"IG",
+   objetivo:"Que la gente de Copacabana conozca DEPIZZA, sepa dónde queda y quiera ir al local.",
+   titulo:"En Copacabana, con 50 mil comen dos",
+   concepto:"Video de reconocimiento: en Copacabana sí existe un lugar donde dos personas comen rico por menos de $50.000. Arranca con un gancho que DEPIZZA puede volver propio y repetir en otras piezas: «En Copacabana, con 50 mil comen dos». Nombra el municipio desde el primer segundo para que la gente de Copacabana se sienta aludida y lo comparta. Alguien lo cuenta como una recomendación entre amigos mientras se ve el local, la pizza y la cuenta.",
+   guion:"En Copacabana, con 50 mil comen dos. Y le voy a mostrar dónde.\n(Un billete de 50 mil frente a la cámara, con el parque o la zona rosa de fondo. Texto grande: «En Copacabana, con 50 mil comen dos».)\n\nEn plena zona rosa, a una cuadra del parque.\n(Caminando hasta la fachada de DEPIZZA y entrando.)\n\nSe llama DEPIZZA. Usted llega, pide y en unos 10 minutos tiene la pizza en la mesa.\n(El pedido en la barra, la pizza saliendo del horno y llegando a la mesa.)\n\nEsta es la [pizza dúo]: seis porciones, masa delgada y crocante, y queso hasta el último bocado.\n(Primer plano del corte y de la porción levantándose.)\n\nCon dos bebidas, la cuenta queda en [total].\n(La cuenta en pantalla, con el total grande.)\n\nPlan de pizza para dos, hoy mismo. Entre sin pena.\n(Las dos personas brindando. Cierre con logo y dirección.)",
+   copy:"En Copacabana, con 50 mil comen dos. 🍕\nEstamos en la zona rosa de Copacabana, Calle 49 #48-57.\nEntre sin pena, o pida por WhatsApp.",
+   cta:"Venga al local · Calle 49 #48-57",
+   portada:"En Copacabana,\ncon 50 mil comen dos", portadaNota:"El billete de 50 mil frente a la pizza",
+   ref:"Recomendación en primera persona, cámara en mano, entrando al local y mostrando la cuenta. 20–25 s.",
+   prod:"En el local, con dos personas en la mesa. Mejor en una noche con gente.",
+   pend:"Qué pizza y qué bebidas se muestran para que el total quede bajo $50.000, y quién habla."},
+  {id:"E1", mes:"Enero", dnum:"01", obj:1, obj2:null, pilar:1, sug:true, formato:"Reel · texto en pantalla", redes:"IG",
+   objetivo:"Que Copacabana sepa que existe este lugar, vea cómo es por dentro y le den ganas de ir.",
+   titulo:"El secreto mejor guardado de Copacabana",
+   concepto:"Una sola idea: en Copacabana hay un lugar que pocos conocen todavía. El video da curiosidad, muestra el local por dentro (grande, acogedor y lindo) y cierra con el antojo. La marca aparece al final. Sin lista de beneficios y sin nadie hablando a cámara. Solo texto en pantalla.",
+   glabel:"Texto en pantalla",
+   guion:"«el secreto mejor guardado de Copacabana»\n(El parque de noche. La cámara empieza a caminar.)\n\n«queda [a media cuadra del parque]»\n(El recorrido hasta la fachada. La puerta se abre.)\n\n«y por dentro es así»\n(El local completo: amplio, las mesas, la luz, gente compartiendo. Un paneo lento para que se vea el espacio.)\n\n(Sin texto: la pizza llega a la mesa, el corte, el queso estirándose, el primer bocado.)\n\n«ya le contamos. Ahora venga.»\n(El letrero de DEPIZZA.)",
+   copy:"El secreto mejor guardado de Copacabana. 🤫🍕\nQueda [a media cuadra del parque] y se llama DEPIZZA.\nYa le contamos. Ahora venga, o escríbanos y se la llevamos.",
+   cta:"Venga al local o pida por WhatsApp",
+   portada:"El secreto mejor\nguardado de Copacabana", portadaNota:"La porción levantándose con el queso estirado",
+   ref:"Recorrido en primera persona desde el parque hasta el local y tomas muy antojadoras del producto. Texto pequeño, en minúscula y centrado. Sin voz. 12–18 s.",
+   prod:"Del parque principal al local y adentro, con el espacio ordenado, bien iluminado y con gente en las mesas.",
+   pend:"Confirmar la indicación exacta de la ubicación."},
+  {id:"E2", mes:"Enero", dnum:"02", obj:2, obj2:null, pilar:2, sug:true, formato:"Reel · texto en pantalla", redes:"IG",
+   objetivo:"Que la gente se antoje de la pizza y sepa cuál pedir la primera vez.",
+   titulo:"Si va a pedir una sola, que sea esta",
+   concepto:"Una sola pizza y una sola idea: la Especial, la que más piden. Todo el peso está en que las tomas provoquen. El texto es mínimo y el precio cierra.",
+   glabel:"Texto en pantalla",
+   guion:"«si va a pedir una sola, que sea esta»\n(La Especial saliendo del horno hacia la cámara.)\n\n(Sin texto: el corte, la carne desmechada, el queso estirándose, la porción bien cargada.)\n\n«la Especial · desde $23.000»\n(La pizza completa en la caja.)\n\n«pídala por WhatsApp»",
+   copy:"Si va a pedir una sola, que sea esta. 🍕\nLa Especial, la que más piden. Desde $23.000.\nEscríbanos por WhatsApp.",
+   cta:"Pídala por WhatsApp",
+   portada:"Si va a pedir una sola,\nque sea esta", portadaNota:"La porción de la Especial levantándose con el queso",
+   ref:"Tomas cerradas y muy antojadoras de una sola pizza. Texto pequeño, en minúscula y centrado. Sin voz. 10–15 s.",
+   prod:"En la cocina de DEPIZZA, con la Especial recién hecha.",
+   pend:""},
+  {id:"E3", mes:"Enero", dnum:"03", obj:3, obj2:null, pilar:3, sug:true, formato:"Reel", redes:"IG",
+   objetivo:"Que Copacabana sepa que DEPIZZA lleva la pizza a la casa, rápido y caliente.",
+   titulo:"Se la llevamos a la casa en 30 minutos",
+   concepto:"El recorrido completo de un pedido con un reloj en pantalla, desde el mensaje de WhatsApp hasta la caja abierta en la casa del cliente. Responde la duda principal: que llegue caliente.",
+   glabel:"Escenas",
+   guion:"1 · Pantalla de WhatsApp: «Buenas, una Especial dúo».\nTexto: «En DEPIZZA también le llevamos la pizza». Reloj: 0:00.\n\n2 · La pizza armándose y entrando al horno.\nReloj: 5:00.\n\n3 · Sale del horno, a la caja, a la moto.\nReloj: 12:00.\n\n4 · Llega a la puerta. El cliente abre la caja y sale el vapor.\nReloj: 30:00.\n\n5 · Cierre.\nTexto: «Domicilio propio en todo Copacabana. Escríbanos».",
+   copy:"En DEPIZZA también se la llevamos a la casa. 🛵\nUn mensaje y en unos 30 minutos está en su puerta, recién salida del horno.\nDomicilio propio en todo Copacabana.",
+   cta:"Escríbanos por WhatsApp",
+   portada:"Se la llevamos\na la casa", portadaNota:"El domiciliario entregando la caja",
+   ref:"Seguimiento de un pedido con contador de tiempo. 20–25 s.",
+   prod:"Cocina de DEPIZZA, la moto y la puerta de una casa.",
+   pend:"Cobertura exacta y valor del domicilio."},
+  {id:"E4", mes:"Enero", dnum:"04", obj:4, obj2:null, pilar:4, sug:true, formato:"Reel · texto en pantalla", redes:"IG",
+   objetivo:"Mostrar lo que hace distinta a DEPIZZA con una sola prueba a la vista.",
+   titulo:"La prueba del último bocado",
+   concepto:"En vez de contar las razones, se muestra una: el queso llega hasta el borde. Una porción que se va comiendo hasta el final y el último bocado sigue cargado.",
+   glabel:"Texto en pantalla",
+   guion:"«la prueba del último bocado»\n(Una mano toma una porción.)\n\n(Sin texto: primer mordisco, el queso estirándose. Segundo. Tercero. Queda el borde.)\n\n«también trae queso»\n(Primer plano del borde con queso, y el último bocado.)\n\n«DEPIZZA · [a media cuadra del parque]»",
+   copy:"La prueba del último bocado: también trae queso. 🍕\nHágala usted. Venga a DEPIZZA o pida por WhatsApp.",
+   cta:"Venga al local o pida por WhatsApp",
+   portada:"La prueba del\núltimo bocado", portadaNota:"El borde de la porción con queso",
+   ref:"Una sola porción en primer plano, comida de principio a fin. Texto mínimo. Sin voz. 10–15 s.",
+   prod:"En una mesa del local, con una porción recién servida.",
+   pend:""},
+  {id:"E5", mes:"Enero", dnum:"05", obj:1, obj2:3, pilar:1, sug:true, formato:"Carrusel 1:1 · fijado", redes:"IG",
+   objetivo:"Que quien entre al perfil entienda en cinco láminas quién es DEPIZZA y cómo pedir.",
+   titulo:"Todo sobre DEPIZZA en 5 láminas",
+   concepto:"La pieza que se deja fijada arriba del perfil. Responde de una vez las preguntas de alguien que llega por primera vez.",
+   glabel:"Láminas",
+   guion:"1 · ¿Todavía no conoce DEPIZZA? Deslice.\n\n2 · Pizza rica, rápida y a buen precio, hecha en Copacabana.\n\n3 · Siete pizzas en tres tamaños. La carta con precios.\n\n4 · Para pedir: escriba por WhatsApp, elija sabor y tamaño, reciba en unos 30 minutos.\n\n5 · Calle 49 #48-57, [a media cuadra del parque principal]. [Horario]. «Entre sin pena».",
+   copy:"¿Todavía no conoce DEPIZZA? Aquí le contamos todo. 🍕\nQuiénes somos, qué hacemos, cómo pedir y dónde estamos.\nGuarde esta publicación para cuando llegue el antojo.",
+   cta:"Guárdela y pida por WhatsApp",
+   portada:"¿Todavía no conoce\nDEPIZZA?", portadaNota:"Fondo negro, texto marfil y una porción",
+   ref:"Láminas limpias sobre negro, titulares en Bebas Neue y precios en ámbar.",
+   prod:"Diseño con fotos de las pizzas y de la fachada.",
+   pend:"Horario de atención y fotos de producto."}
+];
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const hl = s => esc(s).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');
+
+function card(p){
+  const pi = PILAR[p.pilar];
+  return `<details class="card" id="${p.id}" data-pilar="${p.pilar}" style="--c:${pi.c}">
+  <summary>
+    <div class="date"><b>${p.dnum}</b><span>${p.mes}</span></div>
+    <div>
+      <h3>${hl(p.titulo)}</h3>
+      <div class="meta">
+        ${p.extra?'<span class="pill oct">Extra · fuera de las 8</span>':''}
+        ${p.sug?'<span class="pill sug">Propuesta · sin referencia</span>':''}
+        <span class="pill objp">Obj. ${String(p.obj).padStart(2,"0")}</span>
+        <span class="pill p">${pi.n}</span>
+        <span class="pill">${p.formato}</span>
+        <span class="pill">${p.redes}</span>
+        ${p.pend?'<span class="pill warn">Falta un dato</span>':''}
+      </div>
+    </div>
+    <span class="chev">⌄</span>
+  </summary>
+  <div class="body">
+    <div>
+      <div class="field"><label>Objetivo</label><p><b>${String(p.obj).padStart(2,"0")} · ${OBJ[p.obj].n}</b>${p.obj2?` · también apoya ${String(p.obj2).padStart(2,"0")} · ${OBJ[p.obj2].n}`:""}<br>${p.objetivo}</p></div>
+      <div class="field"><label>Concepto</label><p>${hl(p.concepto)}</p></div>
+      ${p.guion?`<div class="field"><label>${p.glabel||"Guion"}</label><div class="copy">${hl(p.guion)}</div></div>`:""}
+      <div class="field"><label>Copy</label><div class="copy"><button class="cpbtn" data-copy="${p.id}">Copiar</button>${hl(p.copy)}</div></div>
+      <div class="field"><label>Llamado a la acción</label><p>${p.cta}</p></div>
+    </div>
+    <div>
+      <div class="field"><label>Portada</label><div class="portada">${hl(p.portada).replace(/\n/g,"<br>")}<small>${p.portadaNota}</small></div></div>
+      <div class="field"><label>Referencia visual</label><p>${p.ref}</p></div>
+      <div class="field"><label>Producción</label><p>${p.prod}</p></div>
+      ${p.pend?`<div class="note"><b>Pendiente:</b> ${hl(p.pend)}</div>`:''}
+    </div>
+  </div>
+  ${p.refs?`<div class="refs-wide"><label>Referencias</label><div class="refs">${p.refs.map(r=>`<div class="ref">${r.video?`<video src="${r.video}" poster="${r.img}" controls playsinline preload="none"></video>`:`<img src="${r.img}" alt="${r.t}" loading="lazy" ${r.ar?`style="aspect-ratio:${r.ar}"`:''}>`}<span><b>${r.t}</b>${r.d}<a href="${r.url}" target="_blank" rel="noopener">Ver referencia ↗</a></span></div>`).join("")}</div></div>`:`<div class="refs-wide"><label>Referencia</label><div class="note"><b>Falta la referencia.</b> Esta pieza es una propuesta: se le pone la vista previa cuando se defina la referencia.</div></div>`}
+</details>`;
+}
+
+function renderCards(f){
+  document.getElementById("cards").innerHTML = PIEZAS.filter(p=>f==="all"||String(p.obj)===f).map(card).join("");
+  document.querySelectorAll(".cpbtn").forEach(b=>b.onclick=e=>{
+    e.preventDefault();
+    const p = PIEZAS.find(x=>x.id===b.dataset.copy);
+    const done=()=>{b.textContent="Copiado ✓";setTimeout(()=>b.textContent="Copiar",1500)};
+    try{navigator.clipboard.writeText(p.copy).then(done,()=>{})}catch(err){}
+  });
+}
+const F = [["all","Todas"],["1","01 · Quiénes somos"],["2","02 · Qué hacemos"],["3","03 · Qué ofrecemos"],["4","04 · Por qué DEPIZZA"],["5","05 · Temporada"]];
+document.getElementById("filters").innerHTML = F.map(([k,n],i)=>`<button data-f="${k}" class="${i?"":"on"}">${n}</button>`).join("");
+document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); renderCards(b.dataset.f);
+});
+renderCards("all");
+const chipP = p => `<a class="ochip" href="#${p.id}" data-open="${p.id}" style="--c:${PILAR[p.pilar].c}"><small>${p.sug?"Propuesta · ":""}${p.formato}</small>${esc(p.titulo.replace(/\[|\]/g,""))}</a>`;
+document.getElementById("objs").innerHTML = Object.entries(OBJ).map(([k,o])=>{
+  const pr = PIEZAS.filter(p=>p.obj==k), se = PIEZAS.filter(p=>p.obj2==k);
+  return `<div class="obj"><div class="num">0${k}</div><h3>${o.n}</h3><p>${OBJ_WHY[k]}</p><div class="ps">${pr.length} pieza${pr.length>1?"s":""}</div>${pr.map(chipP).join("")}${se.length?`<div class="ps sec">También lo apoyan</div>${se.map(chipP).join("")}`:""}</div>`;
+}).join("");
+
+document.addEventListener("click",e=>{
+  const a = e.target.closest("[data-open]"); if(!a) return;
+  document.querySelectorAll("#filters button")[0].click();
+  const el = document.getElementById(a.dataset.open); if(el) el.open = true;
+});
+</script>
+</body>
+</html>
