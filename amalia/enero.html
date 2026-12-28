@@ -308,7 +308,6 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:13px;text-align:center}
       <li><b>Las ideas para Liz:</b> caja de muestra para negocios y mensaje directo.</li>
       <li><b>Café con compañía:</b> qué productos de la vitrina salen y quién atiende en la toma.</li>
       <li><b>Tu lugar de siempre:</b> fotos de la sede con gente real en las mesas (con permiso).</li>
-      <li><b>Referencia</b> para el carrusel de propósitos.</li>
       <li><b>Cada pan tiene su momento:</b> opción A (presentación) u opción B (receta), y qué panes entran.</li>
       <li><b>Año 11:</b> quién sale en las tomas (¿Liz?) y confirmar el año de apertura.</li>
       <li><b>Cualquier día mejora con un gelato:</b> lista completa de sabores y quién sale a cámara. Y si el rollo de canela se quedó en la carta.</li>
@@ -355,7 +354,7 @@ const PIEZAS = [
    refs:[{img:"refs/DWxLuAGxnNh.jpg",video:"refs/ref-proveedores-kathe.mp4",url:"https://www.instagram.com/reel/DWxLuAGxnNh/",t:"Referencia",d:"Kathe Suárez · pregunta directa al dueño del negocio"}],
    prod:"Jornada 1: gelato, panadería en volumen y los demás productos para negocios.",
    pend:"Todos los productos que Amalia vende a negocios, zona y pedido mínimo."},
-  {id:"E2", obj:2, obj2:3, sug:true, dnum:"02", pilar:1, formato:"Carrusel 1:1", redes:"IG · FB",
+  {id:"E2", obj:2, obj2:3, ok:true, dnum:"02", pilar:1, formato:"Carrusel 1:1", redes:"IG · FB",
    objetivo:"Presentar el pan de masa madre como parte de los hábitos nuevos del año.",
    titulo:"Mis propósitos para el 2027",
    concepto:"Una lista de propósitos de hábitos nuevos, con el pan de masa madre en el centro y un cierre con humor paisa. Primera lámina con la lista a mano; las demás con foto real.",
@@ -366,7 +365,7 @@ const PIEZAS = [
    portada:"Mis propósitos\npara el 2027", portadaNota:"Fondo crema con la lista escrita a mano",
    ref:"Lista a mano en la primera lámina; foto real con el propósito encima en las demás. Formato 1:1.",
    prod:"Jornadas 1 y 2: el pan partido, los cuatro sabores, el desayuno y la copa de gelato.",
-   pend:"Tu referencia o el OK."},
+   pend:null},
   {id:"E3", obj:3, obj2:2, dnum:"03", pilar:2, formato:"Reel · receta", redes:"IG · FB · TikTok",
    objetivo:"Una receta fácil que se guarde y se repita, con el pan de masa madre.",
    titulo:"Receta fácil con masa madre: tostada de aguacate y huevo",
@@ -490,7 +489,7 @@ function card(p){
       ${p.pend?`<div class="note"><b>Pendiente:</b> ${hl(p.pend)}</div>`:''}
     </div>
   </div>
-  ${p.refs?`<div class="refs-wide"><label>Referencias</label><div class="refs">${p.refs.map(r=>`<div class="ref">${r.video?`<video src="${r.video}" poster="${r.img}" controls playsinline preload="none"></video>`:`<img src="${r.img}" alt="${r.t}" loading="lazy" ${r.ar?`style="aspect-ratio:${r.ar}"`:''}>`}<span><b>${r.t}</b>${r.d}<a href="${r.url}" target="_blank" rel="noopener">Ver en Instagram ↗</a></span></div>`).join("")}</div></div>`:`<div class="refs-wide"><label>Referencia</label><div class="note"><b>Falta la referencia.</b> Esta pieza es una propuesta: se le pone la vista previa cuando llegue tu referencia.</div></div>`}
+  ${p.refs?`<div class="refs-wide"><label>Referencias</label><div class="refs">${p.refs.map(r=>`<div class="ref">${r.video?`<video src="${r.video}" poster="${r.img}" controls playsinline preload="none"></video>`:`<img src="${r.img}" alt="${r.t}" loading="lazy" ${r.ar?`style="aspect-ratio:${r.ar}"`:''}>`}<span><b>${r.t}</b>${r.d}<a href="${r.url}" target="_blank" rel="noopener">Ver en Instagram ↗</a></span></div>`).join("")}</div></div>`:(p.ok?"":`<div class="refs-wide"><label>Referencia</label><div class="note"><b>Falta la referencia.</b> Esta pieza es una propuesta: se le pone la vista previa cuando llegue tu referencia.</div></div>`)}
 </details>`;
 }
 

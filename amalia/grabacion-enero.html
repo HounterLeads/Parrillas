@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amalia · Guía de grabación enero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Fraunces:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cafe:#3B2A1D; --caramelo:#96683C; --miel:#D8B78C; --mantequilla:#EFDCC0; --terracota:#A8603F;
+  --bg:#F8F3EA; --paper:#FFFDF9; --ink:#33261C; --muted:#7A6553; --dim:#A99580; --line:#EADFCE; --cacao:#5A3E2B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,'Segoe UI',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+em.f{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--caramelo)}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--caramelo)}
+header{padding:32px 0 18px}
+header h1{font-size:clamp(30px,7vw,48px);line-height:1.02;font-weight:800;margin:10px 0 10px}
+header p{color:var(--muted);font-size:15px}
+.progress{position:sticky;top:0;z-index:10;background:rgba(248,243,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0}
+.progress .wrap{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--caramelo);transition:width .25s}
+.progress b{font-size:13px;white-space:nowrap}
+.reset{font:600 12px 'Inter';background:none;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);cursor:pointer}
+section{padding:22px 0}
+section > .wrap > h2{font-size:24px;font-weight:800;margin:6px 0 6px}
+section > .wrap > p.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.box h3{font-size:17px;margin-bottom:8px}
+.box ul{padding-left:18px;font-size:14.5px}
+.box li{margin-bottom:7px}
+/* resumen por día */
+.days{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.day{display:block;text-decoration:none;color:var(--mantequilla);background:var(--cafe);border-radius:18px;padding:18px}
+.day .when{font-family:'Bricolage Grotesque';font-weight:800;font-size:24px;color:#fff;line-height:1.1;margin:6px 0 2px}
+.day .where{font-size:13.5px;color:var(--miel);margin-bottom:10px}
+.day .k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--miel)}
+.day ul{list-style:none;font-size:14px}
+.day li{padding:6px 0;border-top:1px solid rgba(239,220,192,.18)}
+.day li small{display:block;font-size:12px;color:var(--miel)}
+.prop{display:inline-block;font-size:11px;font-weight:700;background:#FBEAD9;color:var(--terracota);border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
+.tbl th{background:var(--cafe);color:var(--mantequilla);text-align:left;font:700 11px 'Inter';letter-spacing:.1em;text-transform:uppercase;padding:11px 13px}
+.tbl td{padding:11px 13px;border-top:1px solid var(--line);vertical-align:top}
+.tbl td b{display:block}
+.tbl-wrap{overflow-x:auto}
+.daytitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.block{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden;border-left:6px solid var(--c,var(--caramelo))}
+.block-h{padding:14px 18px 6px}
+.block-h .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--c,var(--caramelo));color:#fff;border-radius:99px;padding:3px 10px}
+.block-h h3{font-size:19px;margin:8px 0 2px}
+.block-h p{font-size:13.5px;color:var(--muted)}
+.need{margin:6px 18px 4px;background:#FBEAD9;border-radius:10px;padding:9px 12px;font-size:13.5px;color:#6e3d24}
+.need b{color:var(--terracota)}
+.shots{list-style:none;padding:6px 10px 12px}
+.shot{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-radius:12px;cursor:pointer}
+.shot:hover{background:var(--bg)}
+.shot input{appearance:none;-webkit-appearance:none;flex:0 0 24px;width:24px;height:24px;border:2px solid var(--miel);border-radius:7px;margin-top:1px;cursor:pointer;display:grid;place-content:center;background:#fff}
+.shot input:checked{background:var(--caramelo);border-color:var(--caramelo)}
+.shot input:checked::after{content:"✓";color:#fff;font-weight:800;font-size:15px}
+.shot.done .txt{opacity:.45;text-decoration:line-through}
+.txt b{display:block;font-size:15px}
+.txt span{font-size:13px;color:var(--muted)}
+.txt .say{display:block;font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--caramelo);margin-bottom:3px}
+.txt .for{display:inline-block;font-size:11px;font-weight:700;font-style:normal;color:var(--cacao);background:var(--mantequilla);border-radius:6px;padding:1px 7px;margin-top:4px}
+.script{margin:10px 18px 16px;background:var(--bg);border:1px dashed var(--miel);border-radius:12px;padding:12px 14px;font-size:14.5px;white-space:pre-line}
+.script small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px;white-space:normal}
+mark{background:#F6DFC6;color:var(--terracota);border-radius:4px;padding:0 3px}
+.order{counter-reset:o;list-style:none}
+.order li{counter-increment:o;position:relative;padding:8px 0 8px 40px;border-bottom:1px solid var(--line);font-size:14.5px}
+.order li:last-child{border-bottom:none}
+.order li::before{content:counter(o);position:absolute;left:0;top:7px;width:28px;height:28px;border-radius:50%;background:var(--cafe);color:var(--mantequilla);font:800 14px 'Bricolage Grotesque';display:grid;place-content:center}
+.rl{margin:8px 18px 4px;display:flex;flex-direction:column;gap:6px}
+.rl small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.rl-i{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px}
+.rl-i b{flex-basis:100%}
+.rl-i a{font-size:12.5px;font-weight:600;color:var(--cafe);background:var(--mantequilla);text-decoration:none;border-radius:99px;padding:4px 11px}
+.vbtn{font:600 12.5px 'Inter';color:var(--cafe);background:var(--mantequilla);border:none;border-radius:99px;padding:4px 11px;cursor:pointer}
+.vbtn.on{background:var(--cafe);color:var(--mantequilla)}
+.rl-v{flex-basis:100%;margin:6px 0 4px}
+.rl-v video{display:block;width:100%;max-width:320px;aspect-ratio:9/16;background:#000;border-radius:12px}
+.rl-v.imgs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.rl-v.imgs img{flex:0 0 auto;width:200px;border-radius:10px;border:1px solid var(--line)}
+.callout{background:var(--cafe);color:var(--mantequilla);border-radius:18px;padding:20px 22px}
+.callout h3{color:#fff;font-size:19px;margin-bottom:8px}
+.callout ol{padding-left:20px;font-size:14.5px}
+.callout li{margin-bottom:6px}
+.callout b{color:#fff}
+footer{padding:30px 0 50px;text-align:center;color:var(--dim);font-size:12.5px}
+footer a{color:var(--caramelo)}
+@media(max-width:620px){.days{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">Amalia · Guía de grabación · Parrilla 03 · Enero 2027</div>
+  <h1>Qué grabamos <em class="f">y qué día</em></h1>
+  <p>Las 8 piezas de enero salen en un solo día en las dos sedes, el martes 29 de diciembre en la mañana, más una grabación de recetas en casa. La pieza extra del desayuno se arma con tomas que ya existen.</p>
+</div></header>
+
+<div class="progress"><div class="wrap">
+  <div class="bar"><i id="bar"></i></div><b id="count">0 de 0</b>
+  <button class="reset" id="reset">Reiniciar</button>
+</div></div>
+
+<section><div class="wrap">
+  <div class="kicker">Resumen</div>
+  <h2>Un día en las dos sedes, y las recetas en casa</h2>
+  <p class="sub">Los horarios son una propuesta: se confirman con Liz. Toca un bloque para ir a su lista de tomas.</p>
+  <div class="days">
+    <a class="day" href="#dia1">
+      <div class="k">Martes · Primera parte de la mañana</div>
+      <div class="when">La Asunción</div>
+      <div class="where">📍 Cra. 56 #51-19 · 29 de diciembre · llegada 8:00 a. m.</div>
+      <ul>
+        <li>01 · Amalia para tu negocio<small>Reel · proveedores</small></li>
+        <li>07 · Empezamos nuestro año número 11<small>Reel · Liz y su esposo</small></li>
+        <li>08 · Cualquier día puede mejorar con un helado<small>Reel · gelato</small></li>
+        <li>06 · Cada pan tiene su momento<small>Solo las tomas de los panes · lo demás en casa</small></li>
+        <li>02 · Mis propósitos 2027<small>Fotos de masa madre para el carrusel</small></li>
+      </ul>
+    </a>
+    <a class="day" href="#dia2">
+      <div class="k">Martes · Segunda parte de la mañana</div>
+      <div class="when">Parque</div>
+      <div class="where">📍 Calle 49 #49-31 · 29 de diciembre · hacia las 11:00 a. m.</div>
+      <ul>
+        <li>04 · Cuando el cliente solo pide café…<small>Reel · vitrina</small></li>
+                <li>05 · Queremos ser tu lugar de siempre<small>Fotos para el carrusel</small></li>
+        <li>02 · Mis propósitos 2027<small>Fotos del desayuno y la copa de gelato</small></li>
+        <li>Banco de tomas<small>Pandequesos, croissants, palitos de queso</small></li>
+      </ul>
+    </a>
+    <a class="day" href="#casa" style="grid-column:1/-1;background:var(--cacao)">
+      <div class="k">Aparte · Fuera del local</div>
+      <div class="when">En casa</div>
+      <div class="where">🏠 Día por definir · ideal el mismo martes en la tarde, con el pan fresco</div>
+      <ul>
+        <li>03 · Tostada de aguacate y huevo<small>Reel · receta con masa madre</small></li>
+        <li>06 · Cada pan tiene su momento<small>El uso de cada pan: sánduche, migao…</small></li>
+        <li>02 · Mis propósitos 2027<small>Foto de las manos armando la tostada</small></li>
+      </ul>
+    </a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Pieza por pieza</div>
+  <h2>Dónde y cuándo se graba cada una</h2>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>Pieza</th><th>Formato</th><th>Se graba</th></tr>
+    <tr><td><b>01 · Amalia para tu negocio</b></td><td>Reel · voz en off</td><td>Martes · La Asunción</td></tr>
+    <tr><td><b>02 · Mis propósitos 2027</b></td><td>Carrusel 1:1</td><td>Martes: pan en La Asunción, desayuno y gelato en el parque · la tostada, en casa</td></tr>
+    <tr><td><b>03 · Tostada de aguacate y huevo</b></td><td>Reel · receta</td><td>En casa, aparte</td></tr>
+    <tr><td><b>04 · Cuando el cliente solo pide café…</b></td><td>Reel</td><td>Martes · Parque</td></tr>
+    <tr><td><b>05 · Queremos ser tu lugar de siempre</b></td><td>Carrusel 1:1</td><td>Martes · Parque</td></tr>
+    <tr><td><b>06 · Cada pan tiene su momento</b></td><td>Reel</td><td>Martes: panes en La Asunción · el uso de cada pan, en casa</td></tr>
+    <tr><td><b>07 · Empezamos nuestro año número 11</b></td><td>Reel</td><td>Martes · La Asunción</td></tr>
+    <tr><td><b>08 · Cualquier día puede mejorar con un helado</b></td><td>Reel</td><td>Martes · La Asunción</td></tr>
+    <tr><td><b>09 · Te perdono si me invitas a desayunar</b> (extra)</td><td>Reel o historia</td><td>Ya está grabada: se arma con tomas existentes</td></tr>
+  </table></div>
+</div></section>
+
+<!-- ================= DÍA 1 ================= -->
+<section id="dia1"><div class="wrap">
+  <div class="kicker">Martes · Primera parte de la mañana · Producción</div>
+  <h2 class="daytitle">Martes 29 de diciembre · La Asunción <span class="prop">8:00 a. m. · hora propuesta</span></h2>
+  <p class="sub">Llegada 8:00 a. m. Amalia programa la producción de gelato y de panadería para esa mañana, mientras estamos allá.</p>
+  <div class="box"><h3>Orden del día</h3><ol class="order">
+    <li><b>Producción en marcha:</b> la máquina de gelato, el horno y las bandejas (01 y 07).</li>
+    <li><b>Hojaldre:</b> la masa en proceso y los productos horneados (01).</li>
+    <li><b>Empaque y pedidos</b> listos para despachar (01).</li>
+    <li><b>Liz y su esposo</b> en tomas simples del día a día (07).</li>
+    <li><b>Pan de masa madre:</b> los cuatro sabores y el pan partido (02).</li>
+    <li><b>Los panes de "Cada pan tiene su momento"</b>, uno por toma (06).</li>
+    <li><b>Al final, la vitrina de gelato:</b> un plano por sabor y la persona probando (08).</li>
+  </ol></div>
+
+  <div class="block" style="--c:var(--cacao)">
+    <div class="block-h"><span class="tag">01 · Reel · voz en off</span><h3>Amalia para tu negocio</h3><p>Una sola pieza de proveedores con todos los productos: gelato, panadería, hojaldre y los demás. 25 a 35 s.</p></div>
+    <div class="need"><b>Para tener listo:</b> producción de gelato y de panadería andando, la vitrina llena, un pedido empacado para despachar, <b>masa de hojaldre en proceso y productos de hojaldre horneados</b>, y los demás productos que Amalia vende a negocios.</div>
+    <div class="rl"><small>Referencia</small><div class="rl-i"><b>Kathe Suárez · pregunta directa al dueño del negocio</b><a href="https://www.instagram.com/reel/DWxLuAGxnNh/" target="_blank" rel="noopener">Instagram ↗</a><button type="button" class="vbtn" data-v="refs/ref-proveedores-kathe.mp4">Ver video ▶</button></div></div>
+    <div class="script"><small>Guion · voz en off</small>¿Tienes un café, un restaurante o una gelatería?
+
+Este año, ponle a tu carta productos que tus clientes quieran repetir.
+
+En Amalia somos proveedores en todo Medellín y el Valle de Aburrá.
+
+Gelato: más de 50 sabores, hecho con maquinaria profesional e insumos importados, sin conservantes y con ingredientes naturales.
+
+Panadería: <mark>[productos de panadería para negocios]</mark>, hecha cada mañana en nuestro centro de producción.
+
+<mark>[Hojaldre: cómo lo decimos]</mark>
+
+<mark>[Otros productos: tortas, postres…]</mark>
+
+Precios competitivos y domicilio.
+
+Empieza el año con Amalia en tu negocio. Escríbenos.</div>
+    <ul class="shots">
+      <li class="shot"><input type="checkbox" data-k="a1"><div class="txt"><b>La máquina de gelato trabajando</b><span>El gelato saliendo y cayendo a la cubeta. Plano general y primer plano.</span><em class="for">También: 07</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="a2"><div class="txt"><b>La vitrina de gelato llena</b><span>Paneo lento de lado a lado.</span><em class="for">También: 08</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="a3"><div class="txt"><b>Cubetas de gelato listas para un negocio</b><span>Varias juntas, tapadas y marcadas.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="a4"><div class="txt"><b>Bandejas saliendo del horno</b><span>La puerta abriéndose, el vapor, la bandeja llena.</span><em class="for">También: 07 · historia del domingo</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="a5"><div class="txt"><b>Panadería en volumen</b><span>Carros o estanterías con muchas bandejas.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="a6"><div class="txt"><b>Empaque y pedido listo para despachar</b><span>Manos empacando, cajas con el sticker de Amalia, el pedido saliendo por la puerta.</span><em class="for">También: 07</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="a9"><div class="txt"><b>Hojaldre: la masa estirándose o laminándose</b><span>Manos o máquina trabajando la masa, plano general y primer plano.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="a10"><div class="txt"><b>Hojaldre: las capas de la masa de cerca</b><span>El corte de la masa cruda, con las láminas a la vista.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="a11"><div class="txt"><b>Hojaldre: los productos horneados</b><span>Recién salidos, y uno partido para que se vean las capas y se oiga el crujido.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="a12"><div class="txt"><b>Hojaldre: la masa empacada para un negocio</b><span>Lista para despachar, con el sticker de Amalia.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="a7"><div class="txt"><b>Los demás productos para negocios</b><span>Tortas y postres: un plano por línea.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="a8"><div class="txt"><b>Portada: la vitrina de gelato y las bandejas de pan en la misma toma</b></div></li>
+    </ul>
+  </div>
+
+  <div class="block" style="--c:#C08552">
+    <div class="block-h"><span class="tag">07 · Reel</span><h3>Un día era un sueño… y hoy empezamos nuestro año número 11</h3><p>Tomas simples de Liz y su esposo haciendo cosas del día a día en Amalia, sin posar. Sin voz, con música emotiva. 12 a 15 s.</p></div>
+    <div class="need"><b>Para tener listo:</b> Liz y su esposo disponibles un rato, con ropa cómoda y sin logos de otras marcas. Son tomas cortas, de 5 a 8 s cada una.</div>
+    <div class="rl"><small>Referencia</small><div class="rl-i"><b>La Porchetta · un día dudas si emprender… y otro celebras 7 años</b><a href="https://www.instagram.com/reel/DguzUS2xZtN/" target="_blank" rel="noopener">Instagram ↗</a><button type="button" class="vbtn" data-v="refs/ene/DguzUS2xZtN.mp4">Ver video ▶</button></div></div>
+    <div class="script"><small>Guion · texto en pantalla</small>1 · Un día estás soñando con tu propia panadería… y otro estás empezando tu año número 11 en Copacabana.
+
+2 · Gracias por acompañarnos.
+Vamos por el 2027 🤎</div>
+    <ul class="shots">
+      <li class="shot"><input type="checkbox" data-k="g1"><div class="txt"><b>Liz y su esposo abriendo la sede o llegando en la mañana</b><span>Subiendo la reja, prendiendo las luces o entrando juntos.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="g2"><div class="txt"><b>Liz acomodando el pan en la vitrina o en la estantería</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="g3"><div class="txt"><b>El esposo en lo suyo</b><span>Sacando una bandeja del horno, revisando un pedido o en la máquina de gelato: lo que haga normalmente.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="g4"><div class="txt"><b>Uno de los dos sirviendo un café o atendiendo a un cliente</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="g7"><div class="txt"><b>Los dos conversando o riéndose detrás del mostrador</b><span>Natural, sin mirar a cámara.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="g8"><div class="txt"><b>Detalles con las manos</b><span>Limpiando el mostrador, poniendo un letrero, empacando un pan.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="g5"><div class="txt"><b>Toma final: los dos juntos frente a Amalia</b><span>En la puerta o junto al letrero, mirando a cámara y sonriendo. 5 s sostenidos.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="g6"><div class="txt"><b>Portada: Liz y su esposo en Amalia</b></div></li>
+    </ul>
+  </div>
+
+  <div class="block" style="--c:var(--terracota)">
+    <div class="block-h"><span class="tag">02 · Carrusel · fotos del pan</span><h3>Mis propósitos para el 2027 · pan de masa madre</h3><p>Dos fotos del carrusel salen aquí. Las otras se toman en el parque y en casa.</p></div>
+    <div class="script"><small>Guion · texto de cada lámina</small>1 · Mis propósitos para el 2027 ✍️
+2 · Desayunar sin afán
+3 · Elegir un pan de fermentación natural: masa madre
+4 · Probar sus cuatro sabores: tradicional, arándanos y nueces, chocolate y cereales y semillas
+5 · Cocinar recetas fáciles en casa
+6 · Y darme un gusto de vez en cuando, porque me lo merezco 😌</div>
+    <div class="need"><b>Para tener listo:</b> un pan de cada sabor de masa madre (tradicional, arándanos y nueces, chocolate, cereales y semillas) y uno más para partir.</div>
+    <ul class="shots">
+      <li class="shot"><input type="checkbox" data-k="p1"><div class="txt"><i class="say">Texto en la imagen: “Elegir un pan de fermentación natural: masa madre”</i><b>Foto: el pan de masa madre partido, con la miga a la vista</b><span>Sobre tabla de madera, luz lateral. Formato cuadrado.</span><em class="for">Lámina 3</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="p2"><div class="txt"><i class="say">Texto en la imagen: “Probar sus cuatro sabores: tradicional, arándanos y nueces, chocolate y cereales y semillas”</i><b>Foto: los cuatro sabores juntos</b><span>En fila, cada uno identificable.</span><em class="for">Lámina 4</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="p3"><div class="txt"><b>Video: el cuchillo cortando la hogaza y la corteza crujiendo</b><span>Con sonido limpio. Sirve para historias de masa madre.</span><em class="for">Banco de tomas</em></div></li>
+    </ul>
+  </div>
+
+  <div class="block" style="--c:var(--caramelo)">
+    <div class="block-h"><span class="tag">06 · Reel · parte 1 de 2</span><h3>Cada pan tiene su momento · los panes en Amalia</h3><p>Aquí solo se graban los panes. Cómo se usa cada uno se graba en casa.</p></div>
+    <div class="need"><b>Para tener listo:</b> pan crema, pan queso y pan chocolate recién hechos, y los demás panes que entren. Al terminar, llevarse un pan de cada uno para la grabación en casa.</div>
+    <div class="script"><small>Guion · texto en pantalla</small>Pan crema: ideal para sánduches
+Pan queso: ideal para el migao
+Pan chocolate: para cuando el antojo dulce te ataca
+<mark>[Pan de masa madre: ideal para empezar el año cuidándote]</mark>
+<mark>[Más panes]</mark>
+Cierre: ¿Cuál es el tuyo?</div>
+    <ul class="shots">
+      <li class="shot"><input type="checkbox" data-k="n1"><div class="txt"><b>Pan crema en la estantería o en la bandeja</b><span>Plano del pan solo y luego en la mano.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="n2"><div class="txt"><b>Pan queso en la estantería o en la bandeja</b><span>Plano del pan solo y luego en la mano.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="n3"><div class="txt"><b>Pan chocolate en la estantería o en la bandeja</b><span>Plano del pan solo y luego en la mano.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="n4"><div class="txt"><b>Los demás panes que entren</b><span>Una toma por pan, igual que los anteriores.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="n6"><div class="txt"><b>Alguien empacando el pan en la bolsa de Amalia</b><span>Sirve de puente entre la panadería y la casa.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="n5"><div class="txt"><b>Portada: los panes juntos en la estantería de Amalia</b></div></li>
+    </ul>
+  </div>
+
+  <div class="block" style="--c:#7A4A2E">
+    <div class="block-h"><span class="tag">08 · Reel</span><h3>Cualquier día puede mejorar con un helado</h3><p>Una teoría que se comprueba en Amalia: alguien prueba y se muestran los sabores que sorprenden, uno por uno. 15 a 25 s.</p></div>
+    <div class="need"><b>Para tener listo:</b> en vitrina queso con bocadillo, pie de limón, rollo de canela y quipitos, con gelato recién montado y cremoso, y la persona que lo prueba a cámara.</div>
+    <div class="script"><small>Guion</small>Tenemos la teoría de que cualquier día puede mejorar con un helado.
+
+Lo comprobamos en Amalia, donde ofrecen gelato italiano de sabores que no vas a ver en otros lugares:
+
+queso con bocadillo,
+pie de limón,
+rollo de canela,
+quipitos…
+
+<mark>[más sabores]</mark></div>
+    <ul class="shots">
+      <li class="shot"><input type="checkbox" data-k="h1"><div class="txt"><b>La persona llega a la vitrina y elige</b><span>Plano medio, señalando el sabor.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="h2"><div class="txt"><b>Primer plano de queso con bocadillo</b><span>La cubeta con su letrero y luego la bola servida.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="h3"><div class="txt"><b>Primer plano de pie de limón</b><span>De este sabor todavía falta toma.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="h4"><div class="txt"><b>Primer plano de rollo de canela</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="h5"><div class="txt"><b>Primer plano de quipitos</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="h6"><div class="txt"><b>Los demás sabores que elija Liz</b><span>Un plano por sabor, siempre con el letrero.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="h7"><div class="txt"><b>El gelato servido en cono o vaso, cremoso</b><span>La espátula deslizándose suave sobre gelato blando.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="h8"><div class="txt"><b>La persona probando y su reacción</b><span>Dos o tres repeticiones, con sabores distintos.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="h9"><div class="txt"><b>Portada: la cuchara con gelato acercándose a la cámara</b></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- ================= DÍA 2 ================= -->
+<section id="dia2"><div class="wrap">
+  <div class="kicker">Martes · Segunda parte de la mañana · Café y fotos</div>
+  <h2 class="daytitle">Martes 29 de diciembre · Sede del parque <span class="prop">11:00 a. m. · hora propuesta</span></h2>
+  <p class="sub">Al terminar en La Asunción, hacia las 11:00 a. m. Pedirle a la sede que tenga la vitrina llena y ordenada para esa hora.</p>
+  <div class="box"><h3>Orden del día</h3><ol class="order">
+    <li><b>La vitrina llena:</b> la entrega del café y un plano por producto (04).</li>
+    <li><b>El desayuno servido</b> en una mesa, para el carrusel de propósitos y el banco de tomas (02).</li>
+    <li><b>Fotos del carrusel</b> con gente en las mesas, cuando la sede tenga clientes (05).</li>
+    <li><b>Cierre:</b> la copa de gelato y la taza final (02 y 05).</li>
+  </ol></div>
+
+  <div class="block" style="--c:#C08552">
+    <div class="block-h"><span class="tag">04 · Reel</span><h3>Cuando el cliente solo pide café…</h3><p>Humor de vitrina: alguien entrega solo un café y los productos "hablan". 10 a 15 s, con audio en tendencia.</p></div>
+    <div class="need"><b>Para tener listo:</b> la vitrina llena con letreros y precios, rollo de canela, croissant de chocolate, pan de masa madre y brownie o postre, y la persona del equipo que entrega el café.</div>
+    <div class="rl"><small>Referencia</small><div class="rl-i"><b>Luchis Bakery · When the customer only orders coffee</b><a href="https://www.instagram.com/p/Df5O_eGyCyO/" target="_blank" rel="noopener">Instagram ↗</a><button type="button" class="vbtn" data-v="refs/ene/Df5O_eGyCyO.mp4">Ver video ▶</button></div></div>
+    <div class="script"><small>Guion · texto en pantalla</small>1 · Cuando el cliente solo pide café…
+2 · "¿Y nosotros qué?"
+3 · "Mírame a mí"
+4 · "Aquí estoy yo"
+5 · "Yo combino con todo"
+6 · "¡Te estoy viendo!"</div>
+    <ul class="shots">
+      <li class="shot"><input type="checkbox" data-k="c1"><div class="txt"><b>Plano abierto: alguien del equipo entrega un café en la barra, sonriendo</b><span>Con la vitrina visible al lado.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="c2"><div class="txt"><b>Paneo de la vitrina llena</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="c3"><div class="txt"><b>Primer plano del rollo de canela, con su letrero</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="c4"><div class="txt"><b>Primer plano del croissant de chocolate</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="c5"><div class="txt"><b>Primer plano del pan de masa madre</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="c6"><div class="txt"><b>Primer plano del brownie o postre, cerca, con el letrero</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="c7"><div class="txt"><b>Portada: la persona con el café en la mano y la vitrina al lado</b></div></li>
+    </ul>
+  </div>
+
+  <div class="block" style="--c:var(--terracota)">
+    <div class="block-h"><span class="tag">02 · Carrusel · fotos</span><h3>Mis propósitos para el 2027 · desayuno y gelato</h3><p>Las fotos que completan el carrusel. Formato cuadrado.</p></div>
+    <div class="need"><b>Para tener listo:</b> un desayuno servido en una mesa (café y panadería) y una copa de gelato. La foto de las manos armando la tostada se toma en casa, con la receta.</div>
+    <ul class="shots">
+      <li class="shot"><input type="checkbox" data-k="q1"><div class="txt"><i class="say">Texto en la imagen: “Desayunar sin afán”</i><b>Foto: mesa de desayuno con café</b><em class="for">Lámina 2</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="q3"><div class="txt"><i class="say">Texto en la imagen: “Y darme un gusto de vez en cuando, porque me lo merezco 😌”</i><b>Foto: una copa de gelato</b><em class="for">Lámina 6 · también 05</em></div></li>
+    </ul>
+  </div>
+
+  <div class="block" style="--c:#C08552">
+    <div class="block-h"><span class="tag">05 · Carrusel · fotos</span><h3>Queremos ser tu lugar de siempre</h3><p>Una frase por lámina sobre foto real de Amalia, con luz cálida. Formato cuadrado. El texto va arriba: dejar espacio limpio en la parte de arriba de cada foto.</p></div>
+    <div class="need"><b>Para tener listo:</b> dos personas que acepten salir en la mesa (clientes o equipo, con permiso), café, pan y algo dulce servidos, una tajada de torta.</div>
+    <div class="rl"><small>Referencia</small><div class="rl-i"><b>Casa Lunet · queremos ser tu lugar de siempre</b><a href="https://www.instagram.com/p/DgLROGfARWn/" target="_blank" rel="noopener">Instagram ↗</a><button type="button" class="vbtn" data-imgs="refs/ene/lunet-1.png,refs/ene/lunet-2.png,refs/ene/lunet-3.png,refs/ene/lunet-4.png,refs/ene/lunet-5.png,refs/ene/lunet-6.png">Ver láminas ▶</button></div></div>
+    <div class="script"><small>Guion · texto de cada lámina</small>1 · Queremos ser más que tu panadería favorita (solo texto)
+2 · Queremos ser algo más
+3 · Ese plan que siempre funciona
+4 · Donde da gusto perder la noción del tiempo
+5 · Tu ratico de tranquilidad en medio del día
+6 · Este 2027, queremos ser tu lugar de siempre</div>
+    <ul class="shots">
+      <li class="shot"><input type="checkbox" data-k="t1"><div class="txt"><i class="say">Texto en la imagen: “Queremos ser algo más”</i><b>Foto: dos personas compartiendo en una mesa</b><span>Café, pan y algo dulce. Riéndose, sin mirar a cámara.</span><em class="for">Lámina 2</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="t2"><div class="txt"><i class="say">Texto en la imagen: “Ese plan que siempre funciona”</i><b>Foto: el latte art vertiéndose en la taza</b><span>Con taza y plato limpios.</span><em class="for">Lámina 3</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="t3"><div class="txt"><i class="say">Texto en la imagen: “Donde da gusto perder la noción del tiempo”</i><b>Foto: una tajada de torta o una copa de gelato servida</b><em class="for">Lámina 4</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="t4"><div class="txt"><i class="say">Texto en la imagen: “Tu ratico de tranquilidad en medio del día”</i><b>Foto: un rincón de la sede con buena luz</b><em class="for">Lámina 5</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="t5"><div class="txt"><i class="say">Texto en la imagen: “Este 2027, queremos ser tu lugar de siempre”</i><b>Foto: la taza de café sobre la mesa</b><em class="for">Lámina 6</em></div></li>
+    </ul>
+  </div>
+
+  <div class="block" style="--c:var(--cacao)">
+    <div class="block-h"><span class="tag">Adicionales</span><h3>Banco de tomas para las historias</h3><p>Material que hoy hace falta para las historias diarias.</p></div>
+    <ul class="shots">
+      <li class="shot"><input type="checkbox" data-k="x1"><div class="txt"><b>Pandequesos, croissants y palitos de queso</b><span>En bandeja, recién salidos, y uno partido.</span><em class="for">Historia del domingo</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="x2"><div class="txt"><b>Un desayuno servido en la mesa</b><span>Café y panadería, plato limpio, luz de mañana.</span><em class="for">Historia de desayuno · pieza 09</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="x3"><div class="txt"><b>El café: la máquina, el vertido y la taza final</b><span>Cuidar el color: luz natural, lejos de luces verdosas.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="x4"><div class="txt"><b>La sede del parque</b><span>Fachada, letrero, mostrador y mesas con gente.</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- ================= EN CASA ================= -->
+<section id="casa"><div class="wrap">
+  <div class="kicker">En casa · fuera del local</div>
+  <h2 class="daytitle">Las recetas y el uso de cada pan <span class="prop">Día por definir</span></h2>
+  <p class="sub">Todo lo de recetas se graba aparte, en casa, con los panes que se traen de Amalia el martes. Lo ideal es grabar el mismo martes en la tarde, para que el pan esté fresco; si queda para otro día, guardar el pan bien empacado.</p>
+  <div class="block" style="--c:var(--caramelo)">
+    <div class="block-h"><span class="tag">03 · Reel · receta</span><h3>Tostada de aguacate y huevo con masa madre</h3><p>Paso a paso en primeros planos, solo manos, con el pan de Amalia siempre a la vista. 30 a 40 s.</p></div>
+    <div class="need"><b>Para tener listo:</b> en casa, una mesa oscura con luz lateral, vajilla clara, pan de masa madre tradicional, tostadora o sartén, aguacate maduro, limón, sal, pimienta, huevos, semillas o ají en hojuelas. Todo picado y listo antes de empezar, y la persona que presta las manos.</div>
+    <div class="rl"><small>Referencia</small><div class="rl-i"><b>La Miguería · tostadas francesas con su pan molde</b><a href="https://www.instagram.com/p/DZdGD6RxK-W/" target="_blank" rel="noopener">Instagram ↗</a><button type="button" class="vbtn" data-v="refs/ene/DZdGD6RxK-W.mp4">Ver video ▶</button></div></div>
+    <div class="script"><small>Guion · texto en pantalla</small>Tu desayuno de enero en 5 minutos.
+
+1 · Tuesta una tajada de pan de masa madre tradicional.
+2 · Aplasta medio aguacate con sal, limón y pimienta.
+3 · Úntalo sobre el pan.
+4 · Pon encima un huevo <mark>[pochado / frito]</mark>.
+5 · Termina con semillas o ají en hojuelas.
+
+El pan lo consigues en Amalia.</div>
+    <ul class="shots">
+      <li class="shot"><input type="checkbox" data-k="r1"><div class="txt"><b>Gancho: el plato terminado y la yema partiéndose</b><span>Se graba al final y va de primero en la edición.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="r2"><div class="txt"><b>Los ingredientes sobre la mesa, con el pan en su bolsa de Amalia</b><span>Toma cenital.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="r3"><div class="txt"><b>El cuchillo cortando la tajada de pan</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="r4"><div class="txt"><b>La tajada tostándose</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="r5"><div class="txt"><b>El aguacate aplastándose con sal, limón y pimienta</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="r6"><div class="txt"><b>El aguacate untándose sobre el pan</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="r7"><div class="txt"><b>El huevo cayendo encima</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="r8"><div class="txt"><b>Las semillas o el ají cayendo</b><span>En cámara lenta si se puede.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="r9"><div class="txt"><b>Cierre: el tenedor cortando la tostada y el mordisco</b></div></li>
+      <li class="shot"><input type="checkbox" data-k="q2"><div class="txt"><i class="say">Texto en la imagen: “Cocinar recetas fáciles en casa”</i><b>Foto: manos armando la tostada</b><span>Formato cuadrado, para el carrusel de propósitos.</span><em class="for">02 · Lámina 5</em></div></li>
+      <li class="shot"><input type="checkbox" data-k="r10"><div class="txt"><b>Portada: el plato terminado visto desde arriba</b></div></li>
+    </ul>
+  </div>
+
+  <div class="block" style="--c:var(--caramelo)">
+    <div class="block-h"><span class="tag">06 · Reel · parte 2 de 2</span><h3>Cada pan tiene su momento · el momento de cada pan</h3><p>Una toma corta por pan, mostrando para qué queda bien. Solo manos.</p></div>
+    <div class="need"><b>Para tener listo:</b> los panes de Amalia, frescos (grabar el mismo día o al siguiente), ingredientes para un sánduche (jamón, queso, lechuga, tomate), chocolate caliente en una taza bonita y una tabla o plato claro.</div>
+    <ul class="shots">
+      <li class="shot"><input type="checkbox" data-k="k1"><div class="txt"><b>Pan crema: armando el sánduche</b><span>Cortar el pan, poner los ingredientes y cerrarlo. Cierre con el sánduche partido a la mitad.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="k2"><div class="txt"><b>Pan queso: el migao</b><span>El pan partido con la mano y entrando en la taza de chocolate. Primer plano.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="k3"><div class="txt"><b>Pan chocolate: partido, con el chocolate a la vista</b><span>Y un mordisco.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="k4"><div class="txt"><b>Los demás panes, cada uno en su momento</b><span>Por ejemplo, el de masa madre en una tostada del desayuno.</span></div></li>
+      <li class="shot"><input type="checkbox" data-k="k5"><div class="txt"><b>La bolsa de Amalia sobre la mesa</b><span>Que se vea el sticker en alguna toma.</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Sin grabación</div>
+  <h2>Lo que ya está grabado</h2>
+  <div class="box"><ul>
+    <li><b>09 · Te perdono si me invitas a desayunar en Amalia:</b> se arma con la máquina de espresso, el latte art, la estantería de panes y el waffle.</li>
+    <li><b>07 · Año número 11:</b> también sirven el horno de panettones, la decoración de tortas y las hogazas de masa madre.</li>
+    <li><b>08 · Gelato:</b> ya hay tomas con letrero de rollo de canela y quipitos, y el paneo de la vitrina.</li>
+  </ul></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="callout">
+    <h3>Liz, esto es lo que necesitamos confirmar antes de grabar</h3>
+    <ol>
+      <li><b>Mañana martes 29</b> en las dos sedes, las horas, y que haya producción de gelato, panadería y hojaldre esa mañana.</li>
+      <li><b>Productos para negocios:</b> qué panadería y qué otros productos entran en la pieza 01.</li>
+      <li><b>Gelato:</b> lista de sabores de la pieza 08 y que estén en vitrina ese día. Y si el rollo de canela se quedó en la carta.</li>
+      <li><b>Personas:</b> quién prueba el gelato (08), quién entrega el café (04), quién presta las manos en la receta (03) y que Liz y su esposo estén el día de la grabación (07).</li>
+      <li><b>Cada pan tiene su momento:</b> qué panes entran, además de crema, queso y chocolate.</li>
+      <li><b>Año número 11:</b> confirmar el año de apertura.</li>
+    </ol>
+  </div>
+</div></section>
+
+<footer>Amalia · Guía de grabación · Parrilla 03 · Preparado por Hounter Leads · <a href="enero.html">Ver la parrilla de enero</a></footer>
+
+<script>
+const KEY = "amalia-grabacion-enero";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+const boxes = [...document.querySelectorAll('.shot input')];
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function update(){
+  const done = boxes.filter(b => b.checked).length;
+  document.getElementById("count").textContent = done + " de " + boxes.length;
+  document.getElementById("bar").style.width = (boxes.length ? done / boxes.length * 100 : 0) + "%";
+  boxes.forEach(b => b.closest('.shot').classList.toggle('done', b.checked));
+}
+boxes.forEach(b => {
+  b.checked = !!state[b.dataset.k];
+  b.addEventListener('change', () => { state[b.dataset.k] = b.checked; save(); update(); });
+});
+document.querySelectorAll('.shot').forEach(li => li.addEventListener('click', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const b = li.querySelector('input'); b.checked = !b.checked; b.dispatchEvent(new Event('change'));
+}));
+document.getElementById("reset").onclick = () => { state = {}; save(); boxes.forEach(b => b.checked = false); update(); };
+document.querySelectorAll('.vbtn').forEach(btn => btn.addEventListener('click', () => {
+  const row = btn.closest('.rl-i');
+  const label = btn.dataset.imgs ? 'Ver láminas ▶' : 'Ver video ▶';
+  const open = row.querySelector('.rl-v');
+  if (open) { open.remove(); btn.classList.remove('on'); btn.textContent = label; return; }
+  const box = document.createElement('div'); box.className = 'rl-v';
+  if (btn.dataset.imgs) {
+    box.classList.add('imgs');
+    btn.dataset.imgs.split(',').forEach(src => { const im = document.createElement('img'); im.src = src; im.alt = 'Lámina de referencia'; box.appendChild(im); });
+  } else {
+    const v = document.createElement('video'); v.src = btn.dataset.v; v.controls = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    box.appendChild(v); v.play().catch(() => {});
+  }
+  row.appendChild(box);
+  btn.classList.add('on'); btn.textContent = btn.dataset.imgs ? 'Cerrar láminas ✕' : 'Cerrar video ✕';
+}));
+update();
+</script>
+</body>
+</html>
